@@ -182,7 +182,7 @@ try {
     }
   });
   await test('detection prefers OUR_FREE_MODEL_BUN and finds the standard ~/.bun/bin install', async () => {
-    const keys = ['OUR_FREE_MODEL_BUN', 'BUN_INSTALL', 'APPDATA', 'PATH', 'USERPROFILE', 'HOME'];
+    const keys = ['OUR_FREE_MODEL_BUN', 'BUN_INSTALL', 'APPDATA', 'PATH', 'USERPROFILE', 'HOME', 'DSH_HOME', 'DSH_RUNTIME_DIR'];
     const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
     const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-bun-detect-'));
     const name = process.platform === 'win32' ? 'bun.exe' : 'bun';
@@ -198,6 +198,9 @@ try {
       delete process.env.BUN_INSTALL;
       delete process.env.APPDATA;
       process.env.PATH = '';
+      // No host runtime in this fixture: the scan must contribute nothing.
+      process.env.DSH_HOME = path.join(scratch, 'dsh-home');
+      delete process.env.DSH_RUNTIME_DIR;
       assert.equal(findBunExecutable(), path.resolve(standard));
       // The explicit override remains the highest-priority candidate.
       process.env.OUR_FREE_MODEL_BUN = process.execPath;
@@ -205,6 +208,35 @@ try {
       // A stale or mistyped override is skipped, not fatal.
       process.env.OUR_FREE_MODEL_BUN = path.join(scratch, 'missing', name);
       assert.equal(findBunExecutable(), path.resolve(standard));
+    } finally {
+      for (const key of keys) {
+        if (previous[key] === undefined) delete process.env[key]; else process.env[key] = previous[key];
+      }
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  });
+  await test('detection finds a Bun installed in the host runtime tree', async () => {
+    // The DSH host does not export its runtime bin directory on PATH, so a Bun
+    // installed there was invisible. The scan must find it without PATH.
+    const keys = ['OUR_FREE_MODEL_BUN', 'BUN_INSTALL', 'APPDATA', 'PATH', 'USERPROFILE', 'HOME', 'DSH_HOME', 'DSH_RUNTIME_DIR'];
+    const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-bun-runtime-'));
+    const name = process.platform === 'win32' ? 'bun.exe' : 'bun';
+    try {
+      const runtimeBin = path.join(scratch, 'dsh-runtimes', 'primary', 'dependencies', 'node', 'bin');
+      fs.mkdirSync(runtimeBin, { recursive: true });
+      const planted = path.join(runtimeBin, name);
+      fs.writeFileSync(planted, '');
+      if (process.platform !== 'win32') fs.chmodSync(planted, 0o755);
+      process.env.DSH_HOME = scratch;
+      process.env.USERPROFILE = path.join(scratch, 'home');
+      process.env.HOME = path.join(scratch, 'home');
+      delete process.env.DSH_RUNTIME_DIR;
+      delete process.env.OUR_FREE_MODEL_BUN;
+      delete process.env.BUN_INSTALL;
+      delete process.env.APPDATA;
+      process.env.PATH = '';
+      assert.equal(findBunExecutable(), path.resolve(planted));
     } finally {
       for (const key of keys) {
         if (previous[key] === undefined) delete process.env[key]; else process.env[key] = previous[key];

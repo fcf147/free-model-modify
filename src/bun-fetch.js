@@ -1,4 +1,4 @@
-import { accessSync, constants, existsSync, mkdirSync, statSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { accessSync, constants, existsSync, mkdirSync, readdirSync, statSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { delimiter, join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -70,12 +70,42 @@ export function bunWorkerPath() {
   return workerPath;
 }
 
+/**
+ * Bun binaries living inside the host's own runtime tree.
+ *
+ * The DSH host does not put its runtime bin directory on the PATH it hands to
+ * plugin child processes, so a Bun installed there — the natural place when the
+ * host already ships its own Node — was invisible: the lane reported "Bun not
+ * found" while `bun --version` worked from a shell. Naming one runtime layout
+ * would pin us to it, so every runtime directory under `dsh-runtimes` is
+ * scanned instead and the first executable wins.
+ *
+ * Any failure (no DSH home, no runtimes directory, a permission error)
+ * contributes no candidates rather than throwing: a missing runtime is simply
+ * "not installed here".
+ */
+function dshRuntimeBunCandidates(name) {
+  const roots = [join(resolveDshHome(), 'dsh-runtimes'),
+    process.env.DSH_RUNTIME_DIR ? resolve(process.env.DSH_RUNTIME_DIR) : undefined]
+  const out = []
+  for (const root of roots.filter(Boolean)) {
+    let runtimeDirs
+    try { runtimeDirs = readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory()) } catch { continue }
+    for (const runtime of runtimeDirs) {
+      out.push(join(root, runtime.name, 'dependencies', 'node', 'bin', name))
+      out.push(join(root, runtime.name, 'node', 'bin', name))
+    }
+  }
+  return out
+}
+
 /** Locate a native executable, never a shell shim. No installation or download. */
 export function findBunExecutable() {
   const name = process.platform === 'win32' ? 'bun.exe' : 'bun';
   const candidates = [process.env.OUR_FREE_MODEL_BUN,
     process.env.BUN_INSTALL && join(process.env.BUN_INSTALL, 'bin', name),
     join(homedir(), '.bun', 'bin', name),
+    ...dshRuntimeBunCandidates(name),
     ...(process.env.PATH || '').split(delimiter).filter(Boolean).map(p => join(p.replace(/^"|"$/g, ''), name)),
     process.env.APPDATA && join(process.env.APPDATA, 'npm', 'node_modules', 'bun', 'bin', name)];
   for (const candidate of candidates.filter(Boolean)) {
