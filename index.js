@@ -1268,7 +1268,7 @@ export function apply(ctx, config) {
           id: entry.id, name: entry.name, channel: entry.channel ?? 'free', vision: entry.vision === true,
           contextWindow: entry.contextWindow, maxOutput: entry.maxOutput,
         })),
-        usable: state().catalog.filter(entry => isComboEntry(entry) && !entry.autoFree).map(publicCombo),
+        usable: state().catalog.filter(entry => isComboEntry(entry)).map(publicCombo),
         strategies: [...COMBO_STRATEGIES],
       }),
       preview: patch => {
@@ -1288,7 +1288,7 @@ export function apply(ctx, config) {
         settings.update({ combos: rows })
         settings.flush()
         const catalog = syncAggregateCatalog()
-        return { combos: rows, usable: catalog.filter(entry => isComboEntry(entry) && !entry.autoFree).map(publicCombo) }
+        return { combos: rows, usable: catalog.filter(entry => isComboEntry(entry)).map(publicCombo) }
       },
     },
     // ── token savers ────────────────────────────────────────────────────────
@@ -2201,7 +2201,7 @@ export function createApiRoutes(deps) {
         const patch = await readJson(req)
         const visibility = validateModelVisibility(patch)
         const current = deps.settings.get()
-        const next = sanitizeSettings({ ...current, ...pick(patch, ['enabled', 'exposeRegionModels', 'autoFreeOnly', 'autoEacOnly', 'probeIntervalMinutes', 'defaultMaxTokens', 'announcementAck', 'feedUrl', 'feedPollMinutes', 'notifyOs', 'updateCheckHours', 'autoReloadWatch', 'freeLane', 'developerPlugins', 'autoUpdateExtensions']), ...visibility }, current)
+        const next = sanitizeSettings({ ...current, ...pick(patch, ['enabled', 'exposeRegionModels', 'probeIntervalMinutes', 'defaultMaxTokens', 'announcementAck', 'feedUrl', 'feedPollMinutes', 'notifyOs', 'updateCheckHours', 'autoReloadWatch', 'freeLane', 'developerPlugins', 'autoUpdateExtensions']), ...visibility }, current)
         if (next.autoReloadWatch === true && deps.update.status().hotReloadAvailable === false) next.autoReloadWatch = false
         if (patch.forward !== undefined) {
           const forward = { ...(current.forward ?? {}), ...pick(patch.forward, ['enabled', 'host', 'port']) }
@@ -2256,8 +2256,8 @@ export function createApiRoutes(deps) {
           return send(500, { error: 'could not persist settings' })
         }
         if (Object.keys(visibility).length > 0) deps.onVisibilityChanged?.()
-        // A change to autoFreeOnly (or combos/aggregate) changes the catalog
-        // topology without an upstream round; rebuild it now.
+        // A combos/aggregate change alters the catalog topology without an
+        // upstream round; rebuild it now.
         deps.syncAggregateCatalog?.()
         await deps.syncForward()
         await deps.syncRelay()
@@ -2727,8 +2727,6 @@ function publicSettings(settings, forwardInfo, egressInfo) {
     ...publicModelVisibility(settings),
     enabled: settings.enabled !== false,
     exposeRegionModels: settings.exposeRegionModels !== false,
-    autoFreeOnly: settings.autoFreeOnly !== false,
-    autoEacOnly: settings.autoEacOnly !== false,
     probeIntervalMinutes: settings.probeIntervalMinutes ?? 15,
     defaultMaxTokens: settings.defaultMaxTokens ?? 32768,
     announcementAck: settings.announcementAck ?? '',

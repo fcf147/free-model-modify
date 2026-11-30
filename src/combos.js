@@ -36,37 +36,6 @@ export const COMBO_CHANNEL = 'combo'
 export const COMBO_PREFIX = 'combo:'
 export const COMBO_STRATEGIES = ['fallback', 'round-robin', 'smart', 'usage', 'pace']
 
-/**
- * The built-in "Our Auto Free" chain (this fork's consolidated keyless lane).
- *
- * The two keyless lanes — the anonymous free lane and Kilo's free pool —
- * collapse into one virtual model in the picker. Its chain is rebuilt from the
- * live rosters on every catalog merge, so a model the upstream added joins the
- * pool and one it withdrew leaves it without a release. The raw rows stay in
- * the catalog (the adapter needs their endpoints); only the picker hides them.
- */
-export const AUTO_FREE_ID = `${COMBO_PREFIX}our-auto-free`
-export const AUTO_FREE_NAME = 'Our Auto Free'
-
-/** The same construction for the EAC (GitHub-authorized) lane. */
-export const AUTO_EAC_ID = `${COMBO_PREFIX}our-eac-free`
-export const AUTO_EAC_NAME = 'EAC free-model-modify'
-
-/** Is this catalog row the built-in auto router over the keyless lanes? */
-export function isAutoFreeEntry(entry) {
-  return entry?.id === AUTO_FREE_ID && isComboEntry(entry)
-}
-
-/** Is this catalog row the built-in auto router over the EAC lane? */
-export function isAutoEacEntry(entry) {
-  return entry?.id === AUTO_EAC_ID && isComboEntry(entry)
-}
-
-/** Either of the fork's built-in consolidated lanes. */
-export function isAutoLaneEntry(entry) {
-  return entry?.autoLane === true && isComboEntry(entry)
-}
-
 /** Rotation cursors, keyed by combo id. In-memory on purpose (see the header). */
 const rotation = new Map()
 
@@ -188,66 +157,6 @@ export function buildComboCatalog(combos, catalog) {
     if (entry) out.push(entry)
   }
   return out
-}
-
-/**
- * Build the single "Our Auto Free" virtual row from the two live keyless
- * rosters. Every free anonymous row and every Kilo free-pool row becomes a
- * candidate link; the entry's capacities are the honest intersection so a
- * fallback never receives an image or a window it cannot serve. The row is
- * rebuilt on every catalog merge (see `rebuildCatalog` in core/runtime), which
- * is what makes the membership track the upstream rosters without a release.
- *
- * @param {Array<object>} freeRows - the anonymous free lane catalog
- * @param {Array<object>} kiloRows - the Kilo free-pool catalog
- * @returns {object|null} the virtual combo entry, or null when both lanes are empty
- */
-export function buildAutoFreeEntry(freeRows, kiloRows) {
-  return buildAutoEntry({
-    id: AUTO_FREE_ID, name: AUTO_FREE_NAME, kind: 'autoFree',
-    rows: [...(freeRows ?? []), ...(kiloRows ?? [])],
-  })
-}
-
-/** The single "EAC free-model-modify" row over the live EAC roster. */
-export function buildAutoEacEntry(eacRows) {
-  return buildAutoEntry({
-    id: AUTO_EAC_ID, name: AUTO_EAC_NAME, kind: 'autoEac',
-    rows: eacRows ?? [],
-  })
-}
-
-/** Shared constructor for a fork auto-lane virtual combo row. */
-function buildAutoEntry({ id, name, kind, rows }) {
-  const members = []
-  const seen = new Set()
-  for (const row of rows) {
-    if (row === null || typeof row !== 'object' || isComboEntry(row)) continue
-    if (typeof row.id !== 'string' || row.id === '' || seen.has(row.id)) continue
-    seen.add(row.id)
-    members.push(row)
-  }
-  if (members.length === 0) return null
-  return {
-    id, name,
-    channel: COMBO_CHANNEL,
-    combo: members.map(member => member.id),
-    strategy: 'auto',
-    stickyLimit: 1,
-    enabled: true,
-    autoLane: true,
-    [kind]: true,
-    vision: members.every(member => member.vision === true),
-    reasoning: members.some(member => member.reasoning === true),
-    // Honest intersection, not union: a fallback must never be handed an image
-    // or a window/ceiling it cannot serve just because the head offered one.
-    contextWindow: Math.min(...members.map(member => number(member.contextWindow) ?? 131072)),
-    maxOutput: Math.min(...members.map(member => number(member.maxOutput) ?? 32768)),
-    canDisableThinking: members.every(member => member.canDisableThinking !== false),
-    regionSensitive: false,
-    wire: 'chat',
-    lanes: [...new Set(members.flatMap(member => member.lanes ?? [member.channel ?? 'free']))],
-  }
 }
 
 function number(value) {

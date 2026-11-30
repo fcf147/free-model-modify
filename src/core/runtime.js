@@ -3,7 +3,7 @@ import path from 'node:path'
 import { FreeModelAdapter, ROUTE_MAIN, ROUTE_REGION } from '../adapter.js'
 import { buildCatalog, buildEacCatalog, buildKiloCatalog, catalogFamilyKeys, isEacEntry, isKiloEntry, parseListing, reviveKiloCatalog } from '../catalog.js'
 import { buildAggregateCatalog, isAggregateEntry } from '../aggregate.js'
-import { buildAutoEacEntry, buildAutoFreeEntry, buildComboCatalog, isAutoLaneEntry, isComboEntry, normalizeCombos, pruneRotation } from '../combos.js'
+import { buildComboCatalog, isComboEntry, normalizeCombos, pruneRotation } from '../combos.js'
 import { JsonStore, SETTINGS_INITIAL, STATS_INITIAL, STATS_VERSION, buildModelVisibility, migrateStats, pruneDays, recordTurn, recordUsage, isModelHidden } from '../store.js'
 import { STATE, detectEgress, probeCatalog } from '../probe.js'
 import { CODE, UpstreamError, getJson } from '../http.js'
@@ -116,10 +116,6 @@ export function createModelRuntime({
   let subscriptionEntries = []
   /** The virtual rows a combo contributes; rebuilt last, after every real lane. */
   let comboCatalog = []
-  /** The consolidated "Our Auto Free" row over the two keyless lanes. */
-  let autoFreeEntry = null
-  /** The consolidated "EAC free-model-modify" row over the EAC lane. */
-  let autoEacEntry = null
   /** The extension lane: rows served by installed, enabled channel extensions. */
   let extensionCatalog = []
   /** The directory-confirmed full ids that may share a hidden-model family. */
@@ -159,29 +155,6 @@ export function createModelRuntime({
       seen.add(entry.id)
       merged.push(entry)
     }
-    // The two keyless lanes are consolidated into one "Our Auto Free" virtual
-    // row. The raw rows stay in the catalog (the adapter routes through their
-    // endpoints), but computeMembership hides them from the picker; only the
-    // single virtual row is advertised.
-    // The opt-out preserves the upstream picker exactly (no virtual row).
-    autoFreeEntry = settings.get().autoFreeOnly === false
-      ? null
-      : buildAutoFreeEntry(freeCatalog, kiloCatalog)
-    if (autoFreeEntry !== null) {
-      merged.push(autoFreeEntry)
-      seen.add(autoFreeEntry.id)
-      candidates.push(autoFreeEntry)
-    }
-    // Likewise the EAC lane: one "EAC free-model-modify" row auto-routing over
-    // every EAC model the GitHub-authorized roster currently serves.
-    autoEacEntry = settings.get().autoEacOnly === false
-      ? null
-      : buildAutoEacEntry(sealedCatalog)
-    if (autoEacEntry !== null) {
-      merged.push(autoEacEntry)
-      seen.add(autoEacEntry.id)
-      candidates.push(autoEacEntry)
-    }
     const combos = normalizeCombos(settings.get().combos)
     comboCatalog = buildComboCatalog(combos, merged)
     pruneRotation(combos)
@@ -208,8 +181,6 @@ export function createModelRuntime({
     return {
       catalog,
       membership,
-      // The consolidated keyless lane's picker view (null = no consolidation).
-      picker: pickerMembership(membership, catalog, settingsSnapshot),
       settings: settingsSnapshot,
       visibility,
       attributionUserAgent,
@@ -218,8 +189,8 @@ export function createModelRuntime({
         quota: subscriptionRuntime?.routingQuota?.() ?? {},
         usage: Object.fromEntries(catalog.map(row => [row.id, stats.get().models?.[row.id]?.calls ?? 0])),
         // Per-model availability verdicts, consumed by the `auto` strategy of
-        // the consolidated "Our Auto Free" chain so it leads with a model this
-        // egress already answered and avoids one it already refused.
+        // user-built chains so one leads with a model this egress already
+        // answered and avoids one it already refused.
         availability: Object.fromEntries(catalog.map(row => [
           row.id, modelAvailability(row.id, availability.get(), Boolean(row.channel)).availability,
         ])),
@@ -678,41 +649,3 @@ export function computeMembership(catalog, availabilitySnapshot, settings, visib
   return membership
 }
 
-/**
- * The picker's own view of membership: this fork collapses only the two
- * keyless lanes (anonymous free + Kilo) into one "Our Auto Free" row. Every
- * other lane — EAC, aggregate, combos, subscriptions, account channels —
- * stays exactly as `computeMembership` advertised it. The raw keyless rows
- * remain in the catalog for routing and the forward gateway; they are just
- * not offered as separate choices in the selector.
- *
- * Returns null when the consolidated entry is not present, meaning "use the
- * full membership unchanged".
- */
-export function pickerMembership(membership, catalog, settings) {
-  // Both fork consolidations can be independently opted out.
-  const autos = catalog.filter(isAutoLaneEntry).filter(entry => {
-    if (entry.autoFree === true) return settings?.autoFreeOnly !== false
-    if (entry.autoEac === true) return settings?.autoEacOnly !== false
-    return false
-  })
-  if (autos.length === 0) return null
-  const hidden = new Set(autos.flatMap(entry => entry.combo))
-  const autoIds = new Set(autos.map(entry => entry.id))
-  const out = {}
-  const placed = new Set()
-  for (const [route, ids] of Object.entries(membership ?? {})) {
-    const kept = ids.filter(id => !hidden.has(id) && !autoIds.has(id))
-    // Place each consolidated row once, on the first route that carried any
-    // of its members (preferring main). Never advertise a row twice.
-    for (const auto of autos) {
-      if (placed.has(auto.id)) continue
-      if (ids.some(id => auto.combo.includes(id) || id === auto.id)) {
-        kept.unshift(auto.id)
-        placed.add(auto.id)
-      }
-    }
-    if (kept.length > 0) out[route] = kept
-  }
-  return out
-}

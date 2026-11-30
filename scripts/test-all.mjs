@@ -77,7 +77,6 @@ const suites = [
   ['workbench-management', 'workbench-management-test.mjs', []],
   ['client-terminal', 'client-terminal-test.mjs', []],
   ['quota-routing', 'quota-routing-test.mjs', []],
-  ['auto-free', 'auto-free-test.mjs', []],
   ['turn-accounting', 'turn-accounting-test.mjs', []],
   ['chan-relay', 'chan-relay-test.mjs', []],
   ['channel-pack', 'channel-pack-test.mjs', []],
