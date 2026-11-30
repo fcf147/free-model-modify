@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="icon.svg" alt="Our Free Model — DeepSeek Harness 免费模型插件" width="120">
+  <img src="icon.svg" alt="free-model-modify — DeepSeek Harness 免费模型插件" width="120">
 
-# dsh-our-free-model
+# free-model-modify
 
 **简体中文** | [English](README_EN.md)
 
@@ -80,13 +80,13 @@
 
 | 分组 | 内容 |
 | --- | --- |
-| Our Free Model | 当前网络出口可直接使用的模型 |
-| Our Free Model · region-limited | 上游对该地区不放行的模型，保留可见但单独隔离 |
+| free-model-modify | 当前网络出口可直接使用的模型 |
+| free-model-modify · region-limited | 上游对该地区不放行的模型，保留可见但单独隔离 |
 
 被判定为「已声明但不路由」的模型不出现在任何分组中——它们仅在设置页的「不在选择器中」分组保留记录，
 附带拒因与探测时间；后续探测重新通过后自动回到选择器。
 
-**设置页** 设置 → Our Free Model，包含七个分区：
+**设置页** 设置 → free-model-modify，包含七个分区：
 
 - **模型清单**——各模型的可用性、是否支持视觉、上下文窗口、最长输出、各思考档位实际下发的输出上限、实测首字延迟，以及单次调用基准测试按钮。
 - **EAC 渠道授权**——一键发起 GitHub 登录（自动打开浏览器，无需复制粘贴）、显示登录名与 star 校验状态、重新检查、退出登录；未授权时模型卡带锁标记。免费车道的模型不受影响。
@@ -118,21 +118,21 @@ EAC、客户端与订阅、资源库、API 接入、设置与**插件中心**）
 
 ## 安装
 
-> **⚠️ 不要安装 npm 上那个裸名的 `dsh-our-free-model`。**
+> **⚠️ 不要安装 npm 上那个裸名的 `free-model-modify`。**
 >
-> npm 上的 `dsh-our-free-model` 包**不是本仓库发布的**。它由第三方打包，内容与本仓库
+> npm 上的 `free-model-modify` 包**不是本仓库发布的**。它由第三方打包，内容与本仓库
 > 不一致：`index.js`、`client.js` 被改动，并额外包含本仓库从未有过的
 > `src/channel-visibility.js`。装到它得不到本项目审核过的构建，也拿不到本仓库的签名
 > 清单校验与应用内升级。
 >
-> 本仓库自己发布的是带 scope 的 **`@ebony-vinyl/dsh-our-free-model`**，与 Release 的
-> `dsh-our-free-model-<版本>.tgz` 同源、同版本。只想走 npm 时可以装它：
+> 本仓库自己发布的是带 scope 的 **`free-model-modify`**，与 Release 的
+> `free-model-modify-<版本>.tgz` 同源、同版本。只想走 npm 时可以装它：
 >
 > ```
-> dsh plugin --profile web add @ebony-vinyl/dsh-our-free-model@2.9.0
+> dsh plugin --profile web add free-model-modify@2.9.0
 > ```
 >
-> 注意它的包名带 scope，因此挂载条目是 `@ebony-vinyl/dsh-our-free-model`，与下文
+> 注意它的包名带 scope，因此挂载条目是 `free-model-modify`，与下文
 > 裸包名的本地安装方式不能混用（同一个 profile 里只选一种）。
 >
 > 其它渠道出现的同名包一律以本仓库为准。
@@ -141,7 +141,7 @@ EAC、客户端与订阅、资源库、API 接入、设置与**插件中心**）
 **命令行（纯 dsh web）**
 
 ```
-dsh plugin --profile web add /绝对路径/dsh-our-free-model
+dsh plugin --profile web add /绝对路径/free-model-modify
 ```
 
 安装完成后重启应用一次。`--profile` 填写实际使用的 profile 名称。
@@ -161,8 +161,8 @@ PROFILE_UPGRADE_REQUIRED: offline dependency migration is not yet available
 以真实目录手工安装时，使用可信源码打出的本地 tarball：
 
 1. 创建 `<DSH_HOME>/profiles/<profile>/vendor/`，在审核过的本仓库目录运行 `npm pack --ignore-scripts --pack-destination "<DSH_HOME>/profiles/<profile>/vendor"`，或将本仓库正式发布的同版本 tarball 放入该目录。本地打包不执行 npm 发布。
-2. 在 profile 的 `package.json` 的 dependencies 中加入 `"dsh-our-free-model-modify": "file:./vendor/dsh-our-free-model-modify-2.9.0.tgz"`。文件名版本跟随仓库 `package.json`，不要改成同名 npm 注册表版本；再通过宿主的安装流程解析依赖。
-3. 在 dsh.profile.bundles 末尾追加 `"dsh-our-free-model"`。
+2. 在 profile 的 `package.json` 的 dependencies 中加入 `"free-model-modify": "file:./vendor/free-model-modify-2.9.0.tgz"`。文件名版本跟随仓库 `package.json`，不要改成同名 npm 注册表版本；再通过宿主的安装流程解析依赖。
+3. 在 dsh.profile.bundles 末尾追加 `"free-model-modify"`。
 
 包管理器拥有这份安装的字节时，同时将 bundle config 或插件 `settings.json` 的 `distribution` 设为 `managed`，由包管理器统一更新；应用内升级、公告 feed 与热重载会停用，模型功能保留。以后更新时替换可信 tarball 并同步依赖路径，避免包管理器按旧锁文件恢复旧版本。
 
@@ -235,7 +235,7 @@ git 执行 `git ls-remote`。若本机 git 配置了 `insteadOf` 重写（常见
 
 ## 桌面安装包（macOS，社区构建）
 
-DSH 插件本体无需构建、解压即用；**桌面安装包**（Our Free Model 桌面壳）官方目前只发布 Windows 版。macOS 版为社区构建：源码改动见 [PR #421](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/421)，可逐行审计；预打好的 Apple Silicon（arm64）包以社区 Release 的版本和校验值为准，也可以自己从源码构建（macOS 上执行 `npm --prefix packages/desktop run build`，完整流水线见 `.github/workflows/build-macos.yml`）。
+DSH 插件本体无需构建、解压即用；**桌面安装包**（free-model-modify 桌面壳）官方目前只发布 Windows 版。macOS 版为社区构建：源码改动见 [PR #421](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/421)，可逐行审计；预打好的 Apple Silicon（arm64）包以社区 Release 的版本和校验值为准，也可以自己从源码构建（macOS 上执行 `npm --prefix packages/desktop run build`，完整流水线见 `.github/workflows/build-macos.yml`）。
 
 下载后建议先核对校验和（SHA256 见 PR / Release）：
 
@@ -257,7 +257,7 @@ shasum -a 256 ~/Downloads/Our.Free.Model_<version>_aarch64.dmg
 3. **仍提示损坏时，用 sudo 清除隔离属性**（较新 macOS 对未签名应用校验更严）：
 
    ```bash
-   sudo xattr -rd com.apple.quarantine "/Applications/Our Free Model.app"
+   sudo xattr -rd com.apple.quarantine "/Applications/free-model-modify.app"
    ```
 
 4. **在系统设置中放行**：打开「系统设置 → 隐私与安全性」，若出现「仍要打开」按钮，点按确认。
@@ -270,16 +270,16 @@ shasum -a 256 ~/Downloads/Our.Free.Model_<version>_aarch64.dmg
 
 ## 使用说明
 
-**选择模型**：打开输入框的模型选择器，选择 Our Free Model 分组下的任意模型。选择结果按会话持久化。
+**选择模型**：打开输入框的模型选择器，选择 free-model-modify 分组下的任意模型。选择结果按会话持久化。
 
 **调整思考强度**：同一菜单中的 Effort。声明了思考档位的模型给出它自己的档位（如 Off / Low /
 High / Max），选中值按原值下发；其余模型给 Light / Balanced / Deep 三档，档位越高思考占用的
 输出预算越多，上限为强制下发，因此档位之间存在可测量的差异。思考与可见回答共享同一输出额度，
-因此思考不可关闭的模型会将三档整体上移（设置 → Our Free Model 的模型卡上标注了每档的
+因此思考不可关闭的模型会将三档整体上移（设置 → free-model-modify 的模型卡上标注了每档的
 实际数值，声明档位的模型则标注档位名）。若回答被截断，可切换至更高档，或调高设置中的
 单次输出上限。
 
-**供本机其它工具调用**：设置 → Our Free Model → 本地转发，启用后复制 base URL 并生成 Key。支持：
+**供本机其它工具调用**：设置 → free-model-modify → 本地转发，启用后复制 base URL 并生成 Key。支持：
 
 - GET /v1/models
 - POST /v1/chat/completions（流式与非流式）
@@ -309,7 +309,7 @@ reasoning、reasoning_content、reasoning_text 三个字段识别——同一段
 `urgent` 级别直接触发全屏弹窗，两者均会进入公告中心并保留未读标记。如需同时接收
 系统级通知，在公告中心点击"开启系统通知"。
 
-**升级插件**：设置 → Our Free Model → 插件升级 → 检查更新 → 立即升级。全流程
+**升级插件**：设置 → free-model-modify → 插件升级 → 检查更新 → 立即升级。全流程
 在应用内完成（下载 → 校验 → 备份 → 替换 → 热重载），无需重新安装，也无需
 重启应用。升级失败会自动回滚至上一版本并给出失败原因。
 
@@ -582,7 +582,7 @@ cordis context 上、真实内核则指将插件装入 dsh 后启动。三者的
 | 长回答不再被截断 | 真实上游 probes/long-answer.mjs | balanced 实际下发 max_tokens=16384，单次请求输出 10 164 tokens（19 914 字符、194 秒）后 finish=stop；同一请求在旧的 8192 档上必然以 length 结束——即 issue #2 报告的现象。设置页模型卡标注每档实际数值（默认档上限 16K，已在实际浏览器中确认） |
 | SSE 帧不再受 header 误导（issue #6） | 离线假网关 sniff-test.mjs | 200 + application/json + 响应体为 SSE 帧：正常输出 token，不报错；跨 chunk 截断的中文字符、超过 4 K 嗅探窗口的 400 帧长流、单包 JSON、空 body、HTML 等各类内容均按形状分流。同一场景在旧代码下会导致探测将可用模型判为 unavailable |
 | 无 web server 的 composition | 离线假内核 scripts/tui-test.mjs | 仅挂载 llm 时 apply() 不抛错、注册两条路由、完成一轮流式对话、转发端口启动并拒绝无 Key 请求；后台循环使用普通 unref 定时器。看板模块保持待命状态，webServer 出现后自动注册两条路由。真实 dsh-tui 尚未实机验证：本机两套内核（dsh 0.1.7 源码构建、AIO 6.9.3）均不含 tui profile |
-| 插件在真实内核中确实可安装 | 真实内核 dsh 0.1.7-rc.1 web，端口 3099 | 启动无 did not activate；/api/our-free-model/summary 返回 200（10 个模型：6 available、2 region-blocked、1 unknown、1 unavailable）、/events 启动并推送 hello；在实际浏览器中进入 设置 → Our Free Model 逐项读取到 10 张模型卡、不在选择器中 分组、思考不可关 与 默认档上限 16K 标签，控制台零报错。本轮最初版本在此步骤失败：inject 仅保留 llm 后读取 ctx.interval 抛出 cannot get property "timer" without inject，插件在所有 composition 中均不再激活 |
+| 插件在真实内核中确实可安装 | 真实内核 dsh 0.1.7-rc.1 web，端口 3099 | 启动无 did not activate；/api/our-free-model/summary 返回 200（10 个模型：6 available、2 region-blocked、1 unknown、1 unavailable）、/events 启动并推送 hello；在实际浏览器中进入 设置 → free-model-modify 逐项读取到 10 张模型卡、不在选择器中 分组、思考不可关 与 默认档上限 16K 标签，控制台零报错。本轮最初版本在此步骤失败：inject 仅保留 llm 后读取 ctx.interval 抛出 cannot get property "timer" without inject，插件在所有 composition 中均不再激活 |
 | 复审发现的两个新问题 | 定向复现 + 常驻断言 | ① head 嗅探阶段被 abort 时抛出的是原生 AbortError（code 为数字 20），toFailure 无法识别从而降级为 TRANSPORT——而 TRANSPORT 位于可重试名单内，用户主动取消的回合存在被内核重试的可能；当前三条读取路径共用 classifyStreamFailure，sniff 中保留两条 abort 断言。② 提交后又修改了 src/http.js，清单再次漂移，被 --check 与新增的 release-e2e.mjs 当场捕获——门禁按设计生效，同时也说明任何改动后都需重新执行 |
 | 本轮复审：请求路径上两处"整轮丢弃/重复计费" | 本地假网关定向复现 + 常驻断言 | ① readHead 需填满 4 KB 才判定形状：一条已完成输出的短回答，只要网关未立即关闭连接，就会在嗅探窗口中等待至 deadline，随后连同已读取的帧一起被 cancel 丢弃——整轮以一个可重试的 TIMEOUT 结束，内核再次发送、额度再次消耗（复现输出为 frames delivered: 0）。当前实现在首帧识别为流后立即放行，同时不再阻塞每轮开头那 4 KB 的 token。② 流内错误的分类写入了 llmCode，而 toFailure 仅读取 code——导致每条流内拒绝都降级为可重试的 TRANSPORT（已输出 token 的回合被重发），中途的 RegionError 也永远无法触发切换出口重探。当前流内错误与错误信封统一走 classifyFailure |
 | 本轮复审：设置入口缺少类型校验 | 离线 picker-test.mjs + effort-test.mjs | probeIntervalMinutes:'abc' → Math.max(1,'abc') 为 NaN，而 setTimeout(fn, NaN) 在 Node 中等价于 1 ms：每秒执行一次全量探测。defaultMaxTokens:0（清空设置页输入框即会提交 0）→ min(容量, 0)，每轮被裁剪至 512 token，而选择器仍标注 4 K/16 K/32 K 的档位。当前数值项在 POST /settings 入口与使用处各设一道校验，非正值一律按"未设置"回落。同一批断言还固定了转发端口只能绑定回环（0.0.0.0 直接返回 400 并注明原因），以及 connection 的准入判定为逐请求读取（还原为 apply 时的一次性快照 → 该 401 断言立即失败） |
@@ -802,9 +802,9 @@ DeepSeek Harness 桌面端（Electron 壳）与 DSH Tauri：使用内核提供�
 
 图表由 Star History 自动更新，无需手动提交图片。受服务缓存（当前为 24 小时）和 GitHub 图片缓存影响，显示可能延迟，并非秒级实时；点击图表可查看在线趋势。
 
-<a href="https://www.star-history.com/?type=date&amp;repos=Ebony-Vinyl%2Fdsh-our-free-model">
+<a href="https://www.star-history.com/?type=date&amp;repos=Ebony-Vinyl%2Ffree-model-modify">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ebony-Vinyl/dsh-our-free-model&amp;type=Date&amp;theme=dark" />
-    <img alt="dsh-our-free-model 的 GitHub Star 增长趋势" src="https://api.star-history.com/svg?repos=Ebony-Vinyl/dsh-our-free-model&amp;type=Date" />
+    <img alt="free-model-modify 的 GitHub Star 增长趋势" src="https://api.star-history.com/svg?repos=Ebony-Vinyl/dsh-our-free-model&amp;type=Date" />
   </picture>
 </a>

@@ -173,7 +173,7 @@ export const SETTINGS_INITIAL = {
   /** Collapse the anonymous free lane and Kilo free pool into one
    *  "Our Auto Free" model in the picker. The raw rows stay routable. */
   autoFreeOnly: true,
-  /** Collapse the EAC lane into one "EAC Our Free Model" model in the picker. */
+  /** Collapse the EAC lane into one "EAC free-model-modify" model in the picker. */
   autoEacOnly: true,
   /** Advertisement only: retain catalog entries and historical model resolution. */
   hiddenModelIds: [],

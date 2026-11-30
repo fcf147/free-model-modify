@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="icon.svg" alt="Our Free Model — free model provider plugin for DeepSeek Harness" width="120">
+  <img src="icon.svg" alt="free-model-modify — free model provider plugin for DeepSeek Harness" width="120">
 
-# dsh-our-free-model
+# free-model-modify
 
 [简体中文](README.md) | **English**
 
@@ -80,14 +80,14 @@
 
 | Group | Contents |
 | --- | --- |
-| `Our Free Model` | Models usable from your current network exit |
-| `Our Free Model · region-limited` | Models the upstream refuses for this region, kept visible but separated |
+| `free-model-modify` | Models usable from your current network exit |
+| `free-model-modify · region-limited` | Models the upstream refuses for this region, kept visible but separated |
 
 A model the gateway names but refuses to route appears in neither group. It stays listed under
 **Not in the picker** in the settings page, with the refusal and the probe time, and returns to
 the picker by itself as soon as a probe gets through.
 
-**Settings page — `Settings → Our Free Model`**, seven sections:
+**Settings page — `Settings → free-model-modify`**, seven sections:
 
 1. **Model roster** — per-model availability, vision vs text-only, context window, max output, the output ceiling each effort rung really sends, measured time-to-first-token, and an on-demand single-call benchmark.
 2. **EAC lane authorization** — one-click GitHub sign-in (the browser does the work; nothing to paste), the signed-in name and star verdict, a re-check button and sign-out; model cards carry a lock until authorized. The free lane is unaffected.
@@ -101,24 +101,24 @@ the picker by itself as soon as a probe gets through.
 
 ## Install
 
-> **⚠️ Do not install the bare `dsh-our-free-model` package from npm.**
+> **⚠️ Do not install the bare `free-model-modify` package from npm.**
 >
-> The `dsh-our-free-model` package on npm **is not published by this repository.**
+> The `free-model-modify` package on npm **is not published by this repository.**
 > It is a third-party repackaging whose contents do not match this tree:
 > `index.js` and `client.js` were modified, and it ships a
 > `src/channel-visibility.js` that has never existed here. Installing it gets you
 > a build this project did not review, and you lose the signed-manifest
 > verification and in-app upgrades that this repository provides.
 >
-> This repository publishes the scoped **`@ebony-vinyl/dsh-our-free-model`**, built
-> from the same tree and version as the release `dsh-our-free-model-<version>.tgz`.
+> This repository publishes the scoped **`free-model-modify`**, built
+> from the same tree and version as the release `free-model-modify-<version>.tgz`.
 > If you prefer npm:
 >
 > ```
-> dsh plugin --profile web add @ebony-vinyl/dsh-our-free-model@2.9.0
+> dsh plugin --profile web add free-model-modify@2.9.0
 > ```
 >
-> Its bundle id carries the scope (`@ebony-vinyl/dsh-our-free-model`), so it cannot
+> Its bundle id carries the scope (`free-model-modify`), so it cannot
 > be mixed with the bare-name local install below in one profile — pick one.
 >
 > For any same-named package from another channel,
@@ -127,7 +127,7 @@ the picker by itself as soon as a probe gets through.
 ### Command line (plain `dsh web`)
 
 ```bash
-dsh plugin --profile web add /absolute/path/to/dsh-our-free-model
+dsh plugin --profile web add /absolute/path/to/free-model-modify
 ```
 
 Restart the app once. `--profile` should name the profile you actually use.
@@ -148,8 +148,8 @@ and installation contract rather than assuming every desktop shell shares this g
 To install manually as a real directory, use a trusted local tarball:
 
 1. Create `<DSH_HOME>/profiles/<profile>/vendor/`. From the reviewed repository, run `npm pack --ignore-scripts --pack-destination "<DSH_HOME>/profiles/<profile>/vendor"`, or place an official same-version release tarball from this repository there. Local packing does not publish to npm.
-2. Add `"dsh-our-free-model-modify": "file:./vendor/dsh-our-free-model-modify-2.9.0.tgz"` to the profile's `package.json` dependencies, then use the host's installation flow to resolve it. Keep the filename version aligned with this repository's `package.json`; do not substitute a same-named npm registry version.
-3. Append `"dsh-our-free-model"` to `dsh.profile.bundles`.
+2. Add `"free-model-modify": "file:./vendor/free-model-modify-2.9.0.tgz"` to the profile's `package.json` dependencies, then use the host's installation flow to resolve it. Keep the filename version aligned with this repository's `package.json`; do not substitute a same-named npm registry version.
+3. Append `"free-model-modify"` to `dsh.profile.bundles`.
 
 When the package manager owns the installed bytes, set `distribution: 'managed'` in the bundle config or plugin `settings.json`. The package manager then handles updates; in-app upgrades, announcement polling and hot reload stand down while model access remains available. For later updates, replace the trusted tarball and update its dependency path so the old lockfile cannot restore an older copy.
 
@@ -209,7 +209,7 @@ The accompanying `Ignoring broken lockfile` warnings disappear with the rebuild.
 
 ## Desktop installers (macOS, community build)
 
-The dsh plugin itself needs no build. The **desktop installer** (the Our Free Model desktop shell) is officially published for Windows only; the macOS installer is a community build. The source changes are listed in [PR #421](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/421) and are fully auditable, line by line. A ready-made Apple Silicon (arm64) build is available from that PR and its community release, or you can build it yourself on a Mac (`npm --prefix packages/desktop run build`; the full pipeline lives in `.github/workflows/build-macos.yml`).
+The dsh plugin itself needs no build. The **desktop installer** (the free-model-modify desktop shell) is officially published for Windows only; the macOS installer is a community build. The source changes are listed in [PR #421](https://github.com/Ebony-Vinyl/dsh-our-free-model/pull/421) and are fully auditable, line by line. A ready-made Apple Silicon (arm64) build is available from that PR and its community release, or you can build it yourself on a Mac (`npm --prefix packages/desktop run build`; the full pipeline lives in `.github/workflows/build-macos.yml`).
 
 Verify the checksum after downloading (SHA256 is listed in the PR / release):
 
@@ -231,7 +231,7 @@ The community build is not signed or notarized with an Apple Developer account, 
 3. **If it still says damaged, remove quarantine with sudo** (newer macOS versions are stricter about unsigned apps):
 
    ```bash
-   sudo xattr -rd com.apple.quarantine "/Applications/Our Free Model.app"
+   sudo xattr -rd com.apple.quarantine "/Applications/free-model-modify.app"
    ```
 
 4. **Allow it in System Settings**: open **System Settings → Privacy & Security** and click **Open Anyway** if the button is offered.
@@ -245,18 +245,18 @@ Notes:
 ## Usage
 
 **Pick a model.** Open the model selector in the composer and choose anything
-under `Our Free Model`. The selection is durable per session.
+under `free-model-modify`. The selection is durable per session.
 
 **Change thinking depth.** The same menu exposes `Effort` with `Light`,
 `Balanced` and `Deep`. Higher levels spend more of the output budget on
 deliberation; the ceiling is enforced on the request, so the difference is
 measurable rather than cosmetic. It is **one** ceiling shared by deliberation and
 the visible answer, which is why a model that cannot switch thinking off gets
-the whole ladder doubled (the model cards in `Settings → Our Free Model` print the
+the whole ladder doubled (the model cards in `Settings → free-model-modify` print the
 number each rung will really send). If answers keep getting cut off, move to
 `Deep`, or raise the per-call output ceiling in the settings.
 
-**Serve other local tools.** `Settings → Our Free Model → Local forward`, enable
+**Serve other local tools.** `Settings → free-model-modify → Local forward`, enable
 it, then copy the base URL and generate a key. Supported routes:
 
 ```text
@@ -298,7 +298,7 @@ port and the network address it settled on. While it is on, anyone who can reach
 this machine can spend its free quota with that key — enable it only on a
 network you trust, and narrow the sources with a firewall if you can.
 
-**Send requests through a proxy outlet.** `Settings → Our Free Model → Egress
+**Send requests through a proxy outlet.** `Settings → free-model-modify → Egress
 proxy`. Optional and off by default — with it off, requests go direct. Two modes:
 
 - **Subscription mode**: paste a Clash/V2Ray subscription URL; the plugin spawns
@@ -359,7 +359,7 @@ a toast, `urgent` items open a full-screen modal, and both land in the
 announcement center with an unread marker. Enable *OS notifications* there to
 also get system-level toasts.
 
-**Upgrade the plugin.** `Settings → Our Free Model → Plugin upgrade` →
+**Upgrade the plugin.** `Settings → free-model-modify → Plugin upgrade` →
 *Check for updates* → *Upgrade now*. The whole flow runs inside the app
 (download → verify → backup → replace → hot reload); no reinstall, no restart.
 A failed upgrade restores the previous version and reports why.
@@ -664,7 +664,7 @@ row.
 | Long answers stop being cut | live upstream, `probes/long-answer.mjs` | `balanced` sent `max_tokens=16384`; the request produced **10 164** output tokens (19 914 characters, 194 s) and finished `stop`. The old 8192 ceiling cut the same turn with `length` — the symptom in issue #2. The model cards print each rung's real number (`默认档上限 16K`), read in the browser |
 | The body decides, not the header (issue #6) | offline fake gateway, `sniff-test.mjs` | A 200 with `application/json` over SSE frames streams normally with no error; a Chinese character split across chunks, a 400-frame stream past the 4 K sniff window, a single JSON body, an empty body and an HTML junk body all route by shape. On the old code that same response also made the probe report a working model as `unavailable` |
 | Composition with no web server | offline fake kernel, `scripts/tui-test.mjs` | With only `llm` mounted, `apply()` does not throw, both routes register, a full streamed turn completes, the forward port comes up and rejects keyless requests, and the background loops run on plain unref'd timers. The dashboard half waits, and mounts both routes the moment `webServer` appears. **Not yet verified on a real dsh-tui**: neither kernel on this machine (source build 0.1.7-rc.1, AIO 6.9.3) ships a tui profile |
-| The plugin really installs and runs | **real kernel**, dsh 0.1.7-rc.1 web on port 3099 | No `did not activate` in the startup log; `/api/our-free-model/summary` 200 (10 models: 6 available, 2 region-blocked, 1 unknown, 1 unavailable), `/events` streams its hello; in the browser `Settings → Our Free Model` renders the 10 cards, the *Not in the picker* group, the `思考不可关` and `默认档上限 16K` tags, with an empty console. The first cut of this round **failed here**: with `inject` reduced to `['llm']`, reading `ctx.interval` threw `cannot get property "timer" without inject` and the plugin stopped activating on every composition |
+| The plugin really installs and runs | **real kernel**, dsh 0.1.7-rc.1 web on port 3099 | No `did not activate` in the startup log; `/api/our-free-model/summary` 200 (10 models: 6 available, 2 region-blocked, 1 unknown, 1 unavailable), `/events` streams its hello; in the browser `Settings → free-model-modify` renders the 10 cards, the *Not in the picker* group, the `思考不可关` and `默认档上限 16K` tags, with an empty console. The first cut of this round **failed here**: with `inject` reduced to `['llm']`, reading `ctx.interval` threw `cannot get property "timer" without inject` and the plugin stopped activating on every composition |
 | Two new problems the review itself caught | targeted repro + standing assertions | (1) Aborting during the head sniff threw the raw `AbortError` (numeric `code` 20), which `toFailure` cannot recognise and downgrades to `TRANSPORT` — a retryable code, i.e. a hole where a turn the user cancelled could be retried. All three read paths now share `classifyStreamFailure`, and sniff carries two abort assertions. (2) After committing, another `src/http.js` edit drifted the manifest, and `--check` plus the new `release-e2e.mjs` failed it on the spot - the gate works, and it is also the reminder that any edit means re-running it |
 | This round, on the request path: two ways to lose or double-pay a turn | local fake gateway, targeted repro + standing assertions | (1) `readHead` filled its whole 4 KB window before deciding what the body was, so a **short answer the gateway had already finished typing** sat in the sniff until the deadline and was then discarded with the cancel — a completed turn reported as a retryable `TIMEOUT`, which the harness sends again and the lane pays for twice (the repro prints `frames delivered: 0`). The body is now allowed to declare itself a stream on the first frame, which also stops withholding the first 4 KB of every answer. (2) In-stream errors were classified into `llmCode`, and `toFailure` reads `code` — so every refusal inside a stream arrived as retryable `TRANSPORT` (re-sending a turn whose partial answer had already been forwarded), and a mid-turn `RegionError` could never reach the egress re-probe. In-stream errors now go through the same `classifyFailure` as an error envelope |
 | This round, at the settings boundary | offline, `picker-test.mjs` + `effort-test.mjs` | `probeIntervalMinutes:'abc'` made `Math.max(1,'abc')` = NaN, and Node treats `setTimeout(fn, NaN)` as 1 ms — a full catalog probe every second. `defaultMaxTokens:0` (which is what clearing the settings-page field posts) became `min(capacity, 0)`, cutting every turn to the 512-token floor while the picker went on printing its 4 K/16 K/32 K ladder. Numbers are now coerced both where they are written and where they are read, and a non-positive value means "unset". The same assertions pin the forward listener to a loopback bind (`0.0.0.0` is refused with a 400 that says why) and pin that `connection` admission is read **per request**: patch the snapshot back in and the late-mount 401 check goes red on the spot |

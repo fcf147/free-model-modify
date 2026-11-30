@@ -1,10 +1,10 @@
 {
   "subject": {
-    "id": "dev.fcf147.dsh-our-free-model-modify",
-    "name": "dsh-our-free-model-modify",
+    "id": "dev.fcf147.free-model-modify",
+    "name": "free-model-modify",
     "version": "2.9.0",
-    "sourceRepository": "https://github.com/fcf147/dsh-our-free-model-modify",
-    "sourceRevision": "4604bf99f067b05ca66b1ba6424d6c45df89e478"
+    "sourceRepository": "https://github.com/fcf147/free-model-modify",
+    "sourceRevision": "22bacd22b34a9efad2b943dfefc0a338619ae14c"
   },
   "license": {
     "spdx": "MIT",

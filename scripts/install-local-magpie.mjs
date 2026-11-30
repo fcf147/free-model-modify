@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url'
 const source = fileURLToPath(new URL('../', import.meta.url))
 const workspace = path.resolve(source, '..')
 // Follow the active profile binding; development installs can live elsewhere.
-const target = fs.realpathSync('C:/Users/HUAWEI/.dsh/profiles/desktop/node_modules/dsh-our-free-model-modify')
+const target = fs.realpathSync('C:/Users/HUAWEI/.dsh/profiles/desktop/node_modules/free-model-modify')
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 const pkg = JSON.parse(fs.readFileSync(path.join(source, 'package.json'), 'utf8'))
 const previous = JSON.parse(fs.readFileSync(path.join(target, 'package.json'), 'utf8'))
-if (pkg.name !== 'dsh-our-free-model-modify' || previous.name !== pkg.name) throw new Error('Unexpected plugin installation')
+if (pkg.name !== 'free-model-modify' || previous.name !== pkg.name) throw new Error('Unexpected plugin installation')
 const accepted = JSON.parse(fs.readFileSync(path.join(source, '.verify/magpie-native-ui/latest.json'), 'utf8'))
 if (!accepted.passed) throw new Error('Native acceptance has not passed')
 for (const [file, expected] of [

@@ -118,7 +118,7 @@ export function createModelRuntime({
   let comboCatalog = []
   /** The consolidated "Our Auto Free" row over the two keyless lanes. */
   let autoFreeEntry = null
-  /** The consolidated "EAC Our Free Model" row over the EAC lane. */
+  /** The consolidated "EAC free-model-modify" row over the EAC lane. */
   let autoEacEntry = null
   /** The extension lane: rows served by installed, enabled channel extensions. */
   let extensionCatalog = []
@@ -172,7 +172,7 @@ export function createModelRuntime({
       seen.add(autoFreeEntry.id)
       candidates.push(autoFreeEntry)
     }
-    // Likewise the EAC lane: one "EAC Our Free Model" row auto-routing over
+    // Likewise the EAC lane: one "EAC free-model-modify" row auto-routing over
     // every EAC model the GitHub-authorized roster currently serves.
     autoEacEntry = settings.get().autoEacOnly === false
       ? null

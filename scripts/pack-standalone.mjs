@@ -145,7 +145,7 @@ set -eu
 ofm_package_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 exec "$ofm_package_dir/runtime/node" "$ofm_package_dir/packages/standalone/cli.mjs" "$@"
 `, 0o755)
-    write('README.txt', `Our Free Model 独立服务：本地开发验证包
+    write('README.txt', `free-model-modify 独立服务：本地开发验证包
 
 产品版本：${product.version}
 运行平台：macOS ${node.arch}

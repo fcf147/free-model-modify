@@ -81,10 +81,10 @@ try {
   fs.mkdirSync(path.join(profile, 'node_modules'), { recursive: true })
   fs.writeFileSync(path.join(profile, 'package.json'), JSON.stringify({
     name: 'dsh-profile-feedback-verify', private: true,
-    dependencies: { 'dsh-our-free-model-modify': 'link:D:/ofm-dev' },
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-our-free-model-modify'] } },
+    dependencies: { 'free-model-modify': 'link:D:/ofm-dev' },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'free-model-modify'] } },
   }, null, 2))
-  fs.symlinkSync('D:/ofm-dev', path.join(profile, 'node_modules', 'dsh-our-free-model-modify'), 'junction')
+  fs.symlinkSync('D:/ofm-dev', path.join(profile, 'node_modules', 'free-model-modify'), 'junction')
   // 插件自己的设置文件：把反馈地址指到桩上，这样不碰公网也不写真实收集端。
   // 数据目录是 `$DSH_HOME/our-free-model`（宿主自己解析出来的位置，见 /meta 的 dataDir）。
   const dataDir = path.join(dshHome, 'our-free-model')
@@ -161,10 +161,10 @@ try {
   await check('宿主设置页里出现本插件的分区', async () => {
     const sections = await page.evaluate(() => [...document.querySelectorAll('[role=tab],nav button')]
       .map(node => (node.textContent ?? '').trim()).filter(Boolean))
-    assert.ok(sections.includes('Our Free Model'), `设置分区里没有本插件：${sections.join(' / ')}`)
+    assert.ok(sections.includes('free-model-modify'), `设置分区里没有本插件：${sections.join(' / ')}`)
   })
 
-  await page.getByText('Our Free Model', { exact: true }).first().click({ timeout: 15000 })
+  await page.getByText('free-model-modify', { exact: true }).first().click({ timeout: 15000 })
   await delay(6000)
   await clearOverlays()
 

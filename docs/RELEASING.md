@@ -74,7 +74,7 @@ SHA-256，并在安装前重新拉取一次，避免用陈旧清单校验新文�
 
 ## npm 渠道：scoped 产物必须由脚本改名（issue #725 / #835）
 
-仓库树是裸包（`dsh-our-free-model`，`private: true`）：应用内升级器下载的就是这份
+仓库树是裸包（`free-model-modify`，`private: true`）：应用内升级器下载的就是这份
 裸名字节，`client-lint` 与 `catalog` 套件也按裸名钉死，所以树本身不许改成 scoped。
 npm 渠道发布的是同一份已审树在 `@ebony-vinyl/` scope 下的**改名产物**。
 
@@ -302,7 +302,7 @@ fetched hours earlier cannot be used to vouch for bytes that changed since.
 
 ## The npm channel: the scoped artifact must be renamed by the script (#725 / #835)
 
-The repository tree is the bare package (`dsh-our-free-model`, `private: true`):
+The repository tree is the bare package (`free-model-modify`, `private: true`):
 the in-app upgrader ships exactly these bare bytes, and `client-lint` and the
 catalog suite pin the bare name, so the tree itself must never be scoped. The
 npm channel publishes a **renamed artifact** of the same reviewed tree under the

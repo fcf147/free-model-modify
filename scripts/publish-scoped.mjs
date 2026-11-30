@@ -1,11 +1,11 @@
 /**
  * Build the scoped npm artifact from the bare repository tree.
  *
- * The repository ships a bare package (`dsh-our-free-model`, `private: true`):
+ * The repository ships a bare package (`free-model-modify`, `private: true`):
  * the in-app upgrader downloads these exact bytes, and `client-lint` /
  * `catalog-test` pin the bare name, so the tree must stay bare. The npm channel
  * is a *rename* of that same reviewed tree to the scoped name the repository
- * publishes under (`@ebony-vinyl/dsh-our-free-model`), per README.
+ * publishes under (`free-model-modify`), per README.
  *
  * A rename is only safe when every place the package names *itself as a loader
  * row* follows the new name. There are exactly three such registration literals,
@@ -26,7 +26,7 @@
  * is what keeps that guard honest for the scoped channel.
  *
  * Everything else that spells the bare name is deliberately NOT renamed: the
- * `dsh-our-free-model` User-Agent tokens (aggregate/eac/kilo/picks) are wire
+ * `free-model-modify` User-Agent tokens (aggregate/eac/kilo/picks) are wire
  * identity the upstream gateways key on, and `data-plugin` is a cosmetic DOM
  * attribute. Only the three registration literals above are the loader's own
  * naming of itself.

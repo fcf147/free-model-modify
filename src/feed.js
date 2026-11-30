@@ -28,7 +28,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const REPO = 'fcf147/dsh-our-free-model'
+const REPO = 'fcf147/free-model-modify'
 
 /**
  * Feed locations, in preference order.

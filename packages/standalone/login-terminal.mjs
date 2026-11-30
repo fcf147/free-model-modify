@@ -46,7 +46,7 @@ export async function openLoginTerminal(dataDir, {
   }
   const powershell = path.win32.join(systemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
   const command = [
-    "$Host.UI.RawUI.WindowTitle = 'Our Free Model - 获取登录令牌'",
+    "$Host.UI.RawUI.WindowTitle = 'free-model-modify - 获取登录令牌'",
     "$ErrorActionPreference = 'Stop'",
     'try {',
     `  $ofmLoginSettings = Get-Content -LiteralPath ${quote(keyFile)} -Raw -Encoding UTF8 | ConvertFrom-Json`,

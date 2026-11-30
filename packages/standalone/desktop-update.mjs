@@ -4,7 +4,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { mkdir, open, rename, unlink } from 'node:fs/promises'
 
-const REPO = 'Ebony-Vinyl/dsh-our-free-model'
+const REPO = 'fcf147/free-model-modify'
 const MAX_INSTALLER = 256 * 1024 * 1024
 const allowedHosts = new Set(['api.github.com', 'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com'])
 const fail = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode })

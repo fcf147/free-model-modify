@@ -10,7 +10,7 @@ All upstream paths use the following root prefixes. A reference such as `C:crate
 
 | Prefix | Local root | Pinned full git HEAD | Snapshot |
 | --- | --- | --- | --- |
-| O | `D:/our free model/dsh-our-free-model` | `38e0a9437e3a37c8c1a030c165de8cf8c7c0b7e8` | Branch `feat/eac-router-workbench-20261023`; local `origin/main` resolves to the same HEAD; no fetch performed |
+| O | `D:/our free model/free-model-modify` | `38e0a9437e3a37c8c1a030c165de8cf8c7c0b7e8` | Branch `feat/eac-router-workbench-20261023`; local `origin/main` resolves to the same HEAD; no fetch performed |
 | C | `D:/our free model/.references/CodexPlusPlus` | `35c682058ba82083c75aecd04529d08780e33918` | Shallow clone; HEAD subject `release: v1.11.2`, October 23 |
 | S | `D:/our free model/.references/cc-switch` | `d8983bb10b82a1ccc15ae5f44ab070902623e990` | Shallow clone; HEAD subject `docs(release): add v4.0.19 release notes`, October 23 |
 | M | `D:/our free model/.references/magpie` | `bf2e067ef6ddcdc3ce9b15f32143cd2113e6af72` | Shallow clone; October 23 Codex allowance/credits fix |

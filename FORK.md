@@ -1,11 +1,11 @@
 # Our Auto Free — fork notes
 
-This fork changes one thing about the upstream `dsh-our-free-model` plugin:
+This fork changes one thing about the upstream `free-model-modify` plugin:
 
 **Each lane is collapsed into a single auto-routing picker model:**
 
 - The anonymous OpenCode free lane + Kilo free pool → **“Our Auto Free”**
-- The maintainer-provided EAC free lane (GitHub-authorized) → **“EAC Our Free Model”**
+- The maintainer-provided EAC free lane (GitHub-authorized) → **“EAC free-model-modify”**
 
 Both virtual rows are rebuilt from their live rosters on every catalog merge;
 models added/withdrawn upstream join/leave automatically. All other lanes
@@ -14,7 +14,7 @@ are unchanged.
 
 ## What you see
 
-In the DSH model picker, instead of a long list of `Our Free Model` and `Kilo
+In the DSH model picker, instead of a long list of `free-model-modify` and `Kilo
 …` entries, there is one entry:
 
 ```
@@ -44,10 +44,10 @@ over **all currently free models from both lanes**.
 
 ## Settings
 
-**设置 → Our Free Model → 插件设置** has two switches (both default on):
+**设置 → free-model-modify → 插件设置** has two switches (both default on):
 
 - **合并为单个 Our Auto Free** — collapse the keyless lanes
-- **合并为单个 EAC Our Free Model** — collapse the EAC lane
+- **合并为单个 EAC free-model-modify** — collapse the EAC lane
 
 Turning either off restores the upstream picker for that lane with each model
 listed individually. The underlying models stay routable either way, so

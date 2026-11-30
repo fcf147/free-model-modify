@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Our Free Model",
+  "productName": "free-model-modify",
   "version": "2.9.0",
   "identifier": "com.ourfreemodel.desktop",
   "build": {

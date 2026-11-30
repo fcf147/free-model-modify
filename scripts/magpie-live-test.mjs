@@ -47,7 +47,7 @@ try {
   })
   await engine.start()
   const saved = await engine.request('POST', '/api/provider/save', { body: {
-    id: 'our-free-model-live', name: 'Our Free Model live check', key,
+    id: 'our-free-model-live', name: 'free-model-modify live check', key,
     chat: `http://127.0.0.1:${listener.port}/v1`, models: [model.id], new: true,
   } })
   assert.equal(saved.status, 200)

@@ -30,9 +30,9 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { restrictPermissions } from './open-external.js'
 
-const REPO = 'fcf147/dsh-our-free-model'
+const REPO = 'fcf147/free-model-modify'
 /** This package's own name, as a package manager records it in the profile. */
-const PACKAGE_NAME = 'dsh-our-free-model-modify'
+const PACKAGE_NAME = 'free-model-modify'
 
 /**
  * A GitHub raw proxy. On networks where `raw.githubusercontent.com` and
@@ -840,10 +840,10 @@ export function verifyInstalled(pkgDir, manifest) {
  * Does a package manager own the installed copy?
  *
  * The desktop "real directory" install adds the plugin to the profile's
- * `dependencies`, which hands `<profile>/node_modules/dsh-our-free-model` to
+ * `dependencies`, which hands `<profile>/node_modules/free-model-modify` to
  * pnpm. With the default `distribution: self` the in-app upgrader then becomes
  * a second writer on a pnpm-owned directory; on Windows pnpm's own atomic
- * replace fails partway and leaves `dsh-our-free-model_tmp_<pid>_<n>` behind.
+ * replace fails partway and leaves `free-model-modify_tmp_<pid>_<n>` behind.
  *
  * Two exact, filesystem-local records prove that ownership, both read beside
  * the profile root (two levels above `pkgDir`):
@@ -851,7 +851,7 @@ export function verifyInstalled(pkgDir, manifest) {
  * - the profile's `pnpm-lock.yaml` declares this package as a dependency: a
  *   `specifier` entry keyed by the package name;
  * - the profile's `node_modules/.modules.yaml` lists
- *   `dsh-our-free-model@<specifier>` under `hoistedLocations`.
+ *   `free-model-modify@<specifier>` under `hoistedLocations`.
  *
  * A `node_modules/` directory inside the plugin copy is deliberately not a
  * signal: under pnpm's hoisted linker a tarball dependency installs without
@@ -1102,7 +1102,7 @@ export class PluginUpdater {
    * @returns {Promise<{available: boolean, current: string, latest: string}>}
    */
   async check() {
-    if (!this.selfUpdate) throw new Error('self-update is disabled in dsh-our-free-model-modify')
+    if (!this.selfUpdate) throw new Error('self-update is disabled in free-model-modify')
     try {
       this.reconcileRecovery()
       const { manifest, source } = await downloadManifest(this.sources(), { fetchImpl: this.deps.fetchImpl, verifyKey: this.deps.manifestPublicKey })
@@ -1138,7 +1138,7 @@ export class PluginUpdater {
    * @returns {Promise<{version: string, files: number, bytes: number, previous: string}>}
    */
   async apply({ version, onProgress = () => {}, activate } = {}) {
-    if (!this.selfUpdate) throw new Error('self-update is disabled in dsh-our-free-model-modify')
+    if (!this.selfUpdate) throw new Error('self-update is disabled in free-model-modify')
     if (this.status().restartRequired) throw new Error('the installed version is ready; restart the host before applying another update')
     if (upgradeLocks.has(this.deps.pkgDir)) throw new Error('an upgrade is already running')
     // A package-manager-owned copy is refused before any transaction state is

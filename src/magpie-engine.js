@@ -636,7 +636,7 @@ export function createMagpieEngine({ dataDir, logger, binary } = {}) {
         ? savedKey : `sk-magpie-key-${randomBytes(32).toString('hex')}`
       await writeJSON(path.join(config, 'caller-keys.json'), [
         ...keys.filter(key => key?.id !== ownedID),
-        { id: ownedID, name: 'Our Free Model engine', secret: gatewayKey },
+        { id: ownedID, name: 'free-model-modify engine', secret: gatewayKey },
       ])
       await writeJSON(path.join(config, 'settings.json'), {
         ...prefs, port: gatewayPort, lan: false,

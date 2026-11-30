@@ -1,6 +1,6 @@
 # Windows 桌面端排查、修复与验收
 
-日期：2026-10-17。源码：`dsh-our-free-model`。本机已安装版本：2.5.0。原安装位置：`D:\Our Free Modeldesktop`。
+日期：2026-10-17。源码：`free-model-modify`。本机已安装版本：2.5.0。原安装位置：`D:\free-model-modifydesktop`。
 
 已完成本轮可复现缺陷的修复、离线回归、真实 Windows 窗口操作、安装包升级与真实上游推理验证。有限测试不能证明所有环境、所有账号和所有未来上游响应永远无缺陷；下文明确区分实际完成与尚未覆盖的步骤。
 
@@ -71,11 +71,11 @@ Vite 对 lucide-react 的 `use client` 指令输出忽略警告，不影响构�
 
 最终 `npm --prefix packages/desktop run build` 成功生成 Windows x64 NSIS 安装包，约 24.86 MiB：
 
-`packages/desktop/src-tauri/target/release/bundle/nsis/Our Free Model_2.5.0_x64-setup.exe`
+`packages/desktop/src-tauri/target/release/bundle/nsis/free-model-modify_2.5.0_x64-setup.exe`
 
 安装包 SHA-256：`e4c0fddc20bf678f077d860710391021c734eff3f0082bfaad3508971bb0f38d`。
 
-已安装至原目录 `D:\Our Free Modeldesktop`，注册表版本为 2.5.0。6 项关键程序/资源与本次构建一致。Tauri 安装器将 EXE 的 `TAURI_BUNDLE_TYPE_VAR_UNK` 改为 `TAURI_BUNDLE_TYPE_VAR_NSS`；校验明确只容许该 3 字节差异，其余字节完全一致。
+已安装至原目录 `D:\free-model-modifydesktop`，注册表版本为 2.5.0。6 项关键程序/资源与本次构建一致。Tauri 安装器将 EXE 的 `TAURI_BUNDLE_TYPE_VAR_UNK` 改为 `TAURI_BUNDLE_TYPE_VAR_NSS`；校验明确只容许该 3 字节差异，其余字节完全一致。
 
 升级前备份：`.verify/desktop-20261017/installed-2.4.0-backup/`。安装前后对真实数据目录中 3 个现存 JSON 文件做 SHA-256 比较，均保持不变；升级没有重置用户 API Key、账号或配置。测试写入仅发生在隔离数据目录。验收结束后已关闭隔离实例，并从安装目录以正常用户数据重新启动，原工作空间概览和 v2.5.0 状态正常显示。
 

@@ -1004,7 +1004,7 @@ function shellHtml({ theme }) {
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Our Free Model — browser preview</title>
+<title>free-model-modify — browser preview</title>
 <style>
 ${theme}
 html,body{min-height:100%}

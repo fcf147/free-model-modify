@@ -1,4 +1,4 @@
-# Our Free Model 独立本地服务
+# free-model-modify 独立本地服务
 
 这是独立产品的源码入口，不需要 DSH、Cordis、DSH profile 或宿主凭据库。
 已提供独立 HTTP 服务、网页管理、EAC 和八个账号渠道；独立安装制品尚未发布。

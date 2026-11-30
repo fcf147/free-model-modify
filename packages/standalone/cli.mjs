@@ -2,7 +2,7 @@
 import path from 'node:path'
 import { startStandalone } from './service.mjs'
 
-const usage = `Our Free Model 独立本地服务
+const usage = `free-model-modify 独立本地服务
 用法：node packages/standalone/cli.mjs [选项]
 
   --port <端口>       监听端口，默认 18900（冲突时自动选择可用端口）

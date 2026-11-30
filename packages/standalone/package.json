@@ -3,7 +3,7 @@
   "version": "2.9.0",
   "private": true,
   "type": "module",
-  "description": "Our Free Model 独立本地服务，无需安装 DSH",
+  "description": "free-model-modify 独立本地服务，无需安装 DSH",
   "main": "./service.mjs",
   "exports": {
     ".": "./service.mjs"

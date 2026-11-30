@@ -349,7 +349,7 @@ export async function startForwardServer({ config, complete, modelRows, log = ()
     const settings = config()
     if (!settings.enabled) {
       if (gemini) { geminiError(res, 503, 'the forward listener is switched off'); return }
-      openAiError(res, 503, 'service_unavailable', 'the forward listener is switched off in Our Free Model settings')
+      openAiError(res, 503, 'service_unavailable', 'the forward listener is switched off in free-model-modify settings')
       return
     }
     // CORS preflight, so a browser-based harness on another origin can use it.
@@ -545,7 +545,7 @@ export async function startLanRelay({ config, log = () => {}, onTrace = () => {}
     }
     const settings = config()
     if (!settings.enabled) {
-      openAiError(res, 503, 'service_unavailable', 'the LAN relay is switched off in Our Free Model settings')
+      openAiError(res, 503, 'service_unavailable', 'the LAN relay is switched off in free-model-modify settings')
       return
     }
     if (!authorized(req, settings.lanKey)) {

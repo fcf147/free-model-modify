@@ -12,8 +12,8 @@ const scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-deskt
 const bytes = Buffer.from('官方安装包下载夹具，不执行安装')
 const sha = crypto.createHash('sha256').update(bytes).digest('hex')
 const release = version => ({ tag_name: `v${version}`, draft: false, prerelease: false, body: '更新说明', assets: [
-  { name: `Our.Free.Model_${version}_x64-setup.exe`, size: bytes.length, browser_download_url: `https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/download/v${version}/Our.Free.Model_${version}_x64-setup.exe` },
-  { name: 'SHA256SUMS', browser_download_url: `https://github.com/Ebony-Vinyl/dsh-our-free-model/releases/download/v${version}/SHA256SUMS` },
+  { name: `Our.Free.Model_${version}_x64-setup.exe`, size: bytes.length, browser_download_url: `https://github.com/fcf147/free-model-modify/releases/download/v${version}/Our.Free.Model_${version}_x64-setup.exe` },
+  { name: 'SHA256SUMS', browser_download_url: `https://github.com/fcf147/free-model-modify/releases/download/v${version}/SHA256SUMS` },
 ] })
 let mode = 'ok', requests = 0
 const fixtureFetch = async (url) => {
@@ -21,7 +21,7 @@ const fixtureFetch = async (url) => {
   if (mode === 'redirect') return new Response(null, { status: 302, headers: { location: 'http://127.0.0.1/private' } })
   if (mode === 'network') throw new TypeError('fetch failed')
   if (url.startsWith('https://api.github.com/')) return new Response(JSON.stringify([
-    { tag_name: 'v2.7.9', assets: [{ name: 'dsh-our-free-model-2.7.9.tgz' }] },
+    { tag_name: 'v2.7.9', assets: [{ name: 'free-model-modify-2.7.9.tgz' }] },
     { ...release('9.0.0'), prerelease: true }, release('2.7.3'), release('2.7.1'),
   ]))
   if (url.endsWith('/SHA256SUMS')) return new Response(`${mode === 'bad-hash' ? '0'.repeat(64) : sha}  Our.Free.Model_2.7.3_x64-setup.exe\n`)

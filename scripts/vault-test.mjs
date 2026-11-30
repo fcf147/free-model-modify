@@ -894,7 +894,7 @@ const { createGatewayServer, resetAnalytics, poolProbe } = await import('../work
     try {
       await until(() => api() !== undefined, { what: 'the settings API route', timeoutMs: 8000 })
       // This suite asserts individual EAC rows in the picker; opt out of this
-      // fork's "EAC Our Free Model" consolidation.
+      // fork's "EAC free-model-modify" consolidation.
       await callRoute(api(), 'POST', '/api/our-free-model/settings', { autoEacOnly: false })
       await until(() => {
         const adapter = ctx.__captured.adapters[0]?.adapter

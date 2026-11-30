@@ -50,7 +50,7 @@ export const AUTO_FREE_NAME = 'Our Auto Free'
 
 /** The same construction for the EAC (GitHub-authorized) lane. */
 export const AUTO_EAC_ID = `${COMBO_PREFIX}our-eac-free`
-export const AUTO_EAC_NAME = 'EAC Our Free Model'
+export const AUTO_EAC_NAME = 'EAC free-model-modify'
 
 /** Is this catalog row the built-in auto router over the keyless lanes? */
 export function isAutoFreeEntry(entry) {
@@ -209,7 +209,7 @@ export function buildAutoFreeEntry(freeRows, kiloRows) {
   })
 }
 
-/** The single "EAC Our Free Model" row over the live EAC roster. */
+/** The single "EAC free-model-modify" row over the live EAC roster. */
 export function buildAutoEacEntry(eacRows) {
   return buildAutoEntry({
     id: AUTO_EAC_ID, name: AUTO_EAC_NAME, kind: 'autoEac',

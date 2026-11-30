@@ -37,7 +37,7 @@ export const KILO_BASE = (process.env.OUR_FREE_MODEL_KILO_BASE ?? 'https://ai-ga
  *  gateway that ranks by referrer sees the plugin, not a spoofed editor. */
 const KILO_ATTRIBUTION = {
   'http-referer': 'https://kilo.ai/',
-  'x-title': 'Our Free Model',
+  'x-title': 'free-model-modify',
 }
 
 /**
@@ -66,7 +66,7 @@ export async function fetchKiloListing({ signal, timeoutMs = LISTING_TIMEOUT_MS 
   try {
     const headers = {
       accept: 'application/json',
-      'user-agent': 'dsh-our-free-model-modify',
+      'user-agent': 'free-model-modify',
       ...KILO_ATTRIBUTION,
       ...(listingETag !== null ? { 'if-none-match': listingETag } : {}),
     }
@@ -113,7 +113,7 @@ export async function postKiloStreamed({ body, signal, onData, timeoutMs = TURN_
   try {
     response = await kiloFetch(`${KILO_BASE}/chat/completions`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'user-agent': 'dsh-our-free-model-modify', ...KILO_ATTRIBUTION },
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'user-agent': 'free-model-modify', ...KILO_ATTRIBUTION },
       body: bodyText,
       redirect: 'error',
       signal,

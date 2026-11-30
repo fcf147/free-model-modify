@@ -44,7 +44,7 @@
 ### Desktop 真实冒烟（2026-10-06）
 
 - 安装来源为 `fix/pr97-reviewed-channels` 工作区的当前修改，基于 `699e5163683570f9c41077981d1ee17b1bfe038c`。先备份当前插件，再复制声明的运行文件；安装后及热重载后均核对 39 个文件 SHA-256，零差异。
-- 安装位置为 `~/.dsh/profiles/desktop/node_modules/dsh-our-free-model`，使用真实目录及既有注册；通过设置页热重载，不重启 Desktop。
+- 安装位置为 `~/.dsh/profiles/desktop/node_modules/free-model-modify`，使用真实目录及既有注册；通过设置页热重载，不重启 Desktop。
 - 实际接入页显示 13 个账号渠道，未显示 OpenCode 卡片。原匿名免费模型和 Kilo 模型仍出现在设置页及对话模型选择器。
 - Desktop 设置页真实“测一次”：MiMo V2.6 Flash 成功，耗时 3342 ms；Kilo Ling 3.1 Flash 成功，耗时 2112 ms。两项均有本机统计中的成功终态。
 - Desktop 独立 MiMo V2.6 Flash 对话回复 `OK`，界面显示已完成，用时 30 秒。提示要求不调用工具、不读写文件。

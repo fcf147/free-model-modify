@@ -1,5 +1,5 @@
 /**
- * Our Free Model — browser half.
+ * free-model-modify — browser half.
  *
  * Contributes three things to the web shell:
  *   1. a settings section (`settings.section` id `our-free-model`) holding the
@@ -19,7 +19,7 @@
  * the page survives a scheme switch.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-our-free-model-modify',
+  id: 'free-model-modify',
   factory: require => {
     const module = { exports: {} }
     const exports = module.exports
@@ -37,11 +37,11 @@ window.__ModuleLoader__.load({
     // ── copy ──────────────────────────────────────────────────────────────────
     const DICT = {
       zh: {
-        'meta.title': 'Our Free Model',
+        'meta.title': 'free-model-modify',
         'meta.description': '在 DeepSeek Harness 内直连免密免费模型：清单随上游更新、地区可用性按需探测、思考强度真实生效，并附 Token 看板与 OpenAI 兼容转发端口。',
         'ann.pitch': '你只需在 dsh 里装上这个插件，无需登录、注册、填 API Key 或任何其它操作，就能用上包括 Muse Spark 1.3、MiMo V2.6 在内的前沿模型——完全免费，不限量。',
-        nav: 'Our Free Model',
-        title: 'Our Free Model',
+        nav: 'free-model-modify',
+        title: 'free-model-modify',
         refresh: '刷新清单',
         reprobe: '重新探测可用性',
         probing: '探测中…',
@@ -294,7 +294,7 @@ window.__ModuleLoader__.load({
         'pref.exposeRegion': '展示地区受限模型',
         'pref.hideFreeModels': '隐藏匿名与 Kilo 免费模型',
         'pref.autoFreeOnly': '合并为单个 Our Auto Free（自动路由免费模型）',
-        'pref.autoEacOnly': '合并为单个 EAC Our Free Model（自动路由 EAC 模型）',
+        'pref.autoEacOnly': '合并为单个 EAC free-model-modify（自动路由 EAC 模型）',
         'pref.hideEacModels': '隐藏 EAC 模型',
         'visibility.showModel': '在模型选择器中显示',
         'visibility.hidden': '已隐藏',
@@ -329,7 +329,7 @@ window.__ModuleLoader__.load({
         'ann.n1': '两个新模型已通过 EAC 渠道上线，由 OpenCode 免费车道转发：DeepSeek V4.1 Flash Free 与 GLM 5.3 Flash Free。',
         'ann.n2': '它们排在 EAC 模型页最前面，带红色 NEW / 爆 徽标和「高速」标签，一眼就能找到。',
         'ann.n3': '两个模型都真实支持思考档位（低 / 高 / 最大），DeepSeek 还能关闭思考；档位直接下发到上游，不是提示词。',
-        'ann.s1': '在输入框的模型选择器里选 “Our Free Model” 分组下的任意模型。',
+        'ann.s1': '在输入框的模型选择器里选 “free-model-modify” 分组下的任意模型。',
         'ann.s2': '需要更强推理时点开 Effort 档位；它是真实下发的输出预算，不是提示词。',
         'ann.s3': '想被其它本地工具调用：设置页 → 本地转发 → 启用，把 Base URL 和 Key 填进去。',
         'ann.s4': '地区受限模型会在你切换网络出口后自动重新归类，无需手动操作。',
@@ -735,7 +735,7 @@ window.__ModuleLoader__.load({
         'gw.relayKey': '中继密钥',
         'gw.rotate': '轮换',
         'gw.relayNote': '中继只放行模型接口（/v1/*），并要求携带中继密钥；局域网绑定意味着同网段的设备都能访问到这个端口。',
-        'gw.freeLaneNote': '免费车道（Our Free Model）自己的转发端口在「免费模型」页的「本地转发」分区。',
+        'gw.freeLaneNote': '免费车道（free-model-modify）自己的转发端口在「免费模型」页的「本地转发」分区。',
         'chan.credits.left': '剩余积分',
         'chan.credits.tokens': '剩余 Token',
         'chan.credits.dollars': '剩余余额（USD）',
@@ -1000,11 +1000,11 @@ window.__ModuleLoader__.load({
         'gw.clientsModels': '可转发模型 {n} 个',
       },
       en: {
-        'meta.title': 'Our Free Model',
+        'meta.title': 'free-model-modify',
         'meta.description': 'Free no-key models inside DeepSeek Harness: a roster that follows upstream, on-demand regional availability, genuinely enforced thinking levels, a token dashboard and an OpenAI-compatible local forward port.',
         'ann.pitch': 'All you do is install this plugin in dsh — no login, no sign-up, no API key, no other step of any kind. The frontier models are simply there, Muse Spark 1.3 and MiMo V2.6 among them. Completely free, with no usage cap.',
-        nav: 'Our Free Model',
-        title: 'Our Free Model',
+        nav: 'free-model-modify',
+        title: 'free-model-modify',
         refresh: 'Refresh roster',
         reprobe: 'Re-probe availability',
         probing: 'Probing…',
@@ -1257,7 +1257,7 @@ window.__ModuleLoader__.load({
         'pref.exposeRegion': 'Show region-limited models',
         'pref.hideFreeModels': 'Hide anonymous and Kilo free models',
         'pref.autoFreeOnly': 'Merge into one Our Auto Free (auto-route free models)',
-        'pref.autoEacOnly': 'Merge into one EAC Our Free Model (auto-route EAC models)',
+        'pref.autoEacOnly': 'Merge into one EAC free-model-modify (auto-route EAC models)',
         'pref.hideEacModels': 'Hide EAC models',
         'visibility.showModel': 'Show in model picker',
         'visibility.hidden': 'Hidden',
@@ -1292,7 +1292,7 @@ window.__ModuleLoader__.load({
         'ann.n1': 'Two new models are live on the EAC lane, relayed from OpenCode’s free tier: DeepSeek V4.1 Flash Free and GLM 5.3 Flash Free.',
         'ann.n2': 'They lead the EAC models page, marked with a red NEW / 爆 badge and a “Fast” tag.',
         'ann.n3': 'Both expose real thinking levels (Low / High / Max), and DeepSeek can also switch thinking off; the level goes to the upstream as-is, not as a prompt hint.',
-        'ann.s1': 'Pick any model under the “Our Free Model” group in the composer’s model selector.',
+        'ann.s1': 'Pick any model under the “free-model-modify” group in the composer’s model selector.',
         'ann.s2': 'For harder reasoning, open the Effort menu — it sends a real budget, not a prompt hint.',
         'ann.s3': 'To serve other local tools: Settings → Local forward → enable, then copy the base URL and key.',
         'ann.s4': 'Region-limited models reclassify themselves once your network egress changes.',
@@ -1697,7 +1697,7 @@ window.__ModuleLoader__.load({
         'gw.relayKey': 'Relay key',
         'gw.rotate': 'Rotate',
         'gw.relayNote': 'The relay forwards only the model routes (/v1/*) and demands the relay key; binding to the LAN means every device on the network can reach that port.',
-        'gw.freeLaneNote': 'The free lane (Our Free Model) has its own forward port under "Local forward" on the Free models page.',
+        'gw.freeLaneNote': 'The free lane (free-model-modify) has its own forward port under "Local forward" on the Free models page.',
         'chan.credits.left': 'Credits left',
         'chan.credits.tokens': 'Tokens left',
         'chan.credits.dollars': 'Balance left (USD)',
@@ -1974,7 +1974,7 @@ window.__ModuleLoader__.load({
     // fallback for exactly that reason.
     const CSS = `
 /* ═══════════════════════════════════════════════════════════════════════
-   Our Free Model — visual system
+   free-model-modify — visual system
    统一令牌：所有色值取自宿主 --dsw-alias-* 变量，昼夜由宿主切换。
    层级约定：layer-3 凹槽/页面底 · layer-2 面板 · layer-1 浮起元素。
    动效约定：transform/opacity 优先；常规 150–300ms、覆盖层 300–400ms。
@@ -9325,7 +9325,7 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => {
         const style = document.createElement('style')
-        style.setAttribute('data-plugin', 'dsh-our-free-model-modify')
+        style.setAttribute('data-plugin', 'free-model-modify')
         style.textContent = CSS
         document.head.appendChild(style)
         return () => style.remove()
@@ -9462,7 +9462,7 @@ window.__ModuleLoader__.load({
             try { cached = window.localStorage?.getItem('ofm.reloadedAt') ?? '' } catch { /* storage unavailable */ }
             await announceReloadNotice(meta, cached, {
               show: () => showToast({
-                title: meta.version !== '' ? `Our Free Model ${meta.version}` : 'Our Free Model',
+                title: meta.version !== '' ? `free-model-modify ${meta.version}` : 'free-model-modify',
                 body: t('reload.done').replace('{n}', String(meta.reloadCount ?? 0)),
                 actions: [{ label: t('reload.refresh'), onClick: () => { try { window.location.reload() } catch { /* top-level navigation refused */ } } }],
                 holdMs: 12000,

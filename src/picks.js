@@ -142,7 +142,7 @@ export function createPickStats({ repos = PICK_REPOS, fetchImpl = fetch, cacheFi
     try {
       const response = await fetchImpl(`${PICKS_API_BASE}/repos/${row.repo}`, {
         redirect: 'error',
-        headers: { accept: 'application/vnd.github+json', 'user-agent': 'dsh-our-free-model-modify' },
+        headers: { accept: 'application/vnd.github+json', 'user-agent': 'free-model-modify' },
         signal: AbortSignal.timeout ? AbortSignal.timeout(REQUEST_TIMEOUT_MS) : undefined,
       })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)

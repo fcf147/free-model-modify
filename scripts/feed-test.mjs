@@ -229,7 +229,7 @@ check('owner override is consulted first, {repo} expands', () => {
   const sources = store.sources()
   // The owner comes from the module's own REPO constant: this build announces
   // from its fork, so asserting the upstream slug here would fail by design.
-  assert.equal(sources[0], 'https://my.example/fcf147/dsh-our-free-model/feed.json')
+  assert.equal(sources[0], 'https://my.example/fcf147/free-model-modify/feed.json')
   assert.ok(DEFAULT_FEED_SOURCES.every(source => sources.includes(source)), 'defaults stay as fallback')
   assert.equal(DEFAULT_FEED_SOURCES.some(source => source.includes('/master/')), false, 'defaults do not probe the removed master ref')
   fs.rmSync(dir, { recursive: true, force: true })

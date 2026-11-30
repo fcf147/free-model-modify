@@ -74,7 +74,7 @@ try {
     const oldManifest = JSON.parse(git('show', `${historical.revision}:feed/manifest.json`))
     const archive = path.join(scratch, `${historical.version}.tar`)
     git('archive', '--format=tar', `--output=${archive}`, historical.revision, '--', ...oldManifest.files.map(row => row.path))
-    historical.pkgDir = path.join(scratch, historical.version, 'node_modules/dsh-our-free-model-modify')
+    historical.pkgDir = path.join(scratch, historical.version, 'node_modules/free-model-modify')
     historical.dataDir = path.join(scratch, historical.version, 'private-data')
     fs.mkdirSync(historical.pkgDir, { recursive: true })
     fs.mkdirSync(historical.dataDir, { recursive: true })
