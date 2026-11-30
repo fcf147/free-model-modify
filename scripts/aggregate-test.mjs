@@ -292,6 +292,66 @@ await checkAsync('a JSON answer to a streamed chat request is synthesised into a
   assert.equal(finishReason(outcome.finish).kind, 'tool-calls')
 })
 
+const CHAT_REFUSAL_TEXT = 'I cannot help with that request.'
+// A backend that answers with a refusal puts it in `message.refusal`, not in
+// `message.content`. Reading only content closed the turn with zero text, which
+// the adapter reports as a retryable empty answer — the same defect the stream
+// reader had, on the JSON path.
+await checkAsync('a JSON Chat refusal is synthesised into a decoded refusal answer', async () => {
+  script = (req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({
+      id: 'chat-refusal-1', object: 'chat.completion', model: 'gpt-oss-120b',
+      choices: [{ index: 0, message: { role: 'assistant', refusal: CHAT_REFUSAL_TEXT }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 7, completion_tokens: 4 },
+    }))
+  }
+  const pushed = []
+  await postAggregateStreamed({
+    config: liveConfig, providerId: 'cerebras', modelId: 'gpt-oss-120b',
+    body: { model: 'gpt-oss-120b', messages: [{ role: 'user', content: 'hi' }] },
+    onData: value => pushed.push(value),
+  })
+  const refusalFrames = pushed.flatMap(frame => {
+    const delta = JSON.parse(frame).choices?.[0]?.delta
+    return typeof delta?.refusal === 'string' ? [delta.refusal] : []
+  })
+  const { chunks, outcome } = await decode(pushed, 'chat')
+  assert.deepEqual({
+    refusalFrames,
+    text: chunks.filter(chunk => chunk.type === 'text-delta').map(chunk => chunk.text),
+    sawText: outcome.sawText,
+  }, { refusalFrames: [CHAT_REFUSAL_TEXT], text: [CHAT_REFUSAL_TEXT], sawText: true })
+  assert.equal(finishReason(outcome.finish).kind, 'stop')
+})
+
+const RESPONSES_REFUSAL_TEXT = 'I cannot help with that request.'
+await checkAsync('a JSON Responses refusal part is synthesised into a decoded refusal answer', async () => {
+  script = (req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' })
+    res.end(JSON.stringify({
+      id: 'resp-refusal-1', object: 'response', model: 'gpt-5.5', status: 'completed',
+      output: [{
+        type: 'message', id: 'msg_1', role: 'assistant', status: 'completed',
+        content: [{ type: 'refusal', refusal: RESPONSES_REFUSAL_TEXT }],
+      }],
+      usage: { input_tokens: 6, output_tokens: 3 },
+    }))
+  }
+  const pushed = []
+  await postAggregateStreamed({
+    config: liveConfig, providerId: 'openai_api', modelId: 'gpt-5.5',
+    body: { model: 'gpt-5.5', input: [{ role: 'user', content: [{ type: 'input_text', text: 'hi' }] }] },
+    onData: value => pushed.push(value),
+  })
+  const refusalFrames = pushed.flatMap(frame => {
+    const parsed = JSON.parse(frame)
+    return parsed.type === 'response.refusal.delta' ? [parsed.delta] : []
+  })
+  assert.deepEqual(refusalFrames, [RESPONSES_REFUSAL_TEXT])
+  assert.ok(pushed.some(frame => JSON.parse(frame).type === 'response.refusal.delta'))
+})
+
 const ANTHROPIC_JSON = {
   id: 'msg_1',
   type: 'message',

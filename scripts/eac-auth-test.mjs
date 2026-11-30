@@ -548,6 +548,28 @@ try {
   }
 }
 
+// v2.9.2 (#965): the gateway's leaf certificate comes from Caddy's private CA.
+// The plugin carries that root in-process (loadEacRootCa below), but no browser
+// does, so the FIRST hop handed to the system browser has to be http while every
+// hop of our own stays https. Nothing asserted this before, which is how the bug
+// shipped.
+{
+  const { browserOriginOf, loadEacRootCa } = await import('../src/eac.js')
+  check('browser first hop drops to http so a private-CA gateway can start OAuth',
+    browserOriginOf('https://202.189.51.40'), 'http://202.189.51.40')
+  check('a browser hop that is already http is left alone',
+    browserOriginOf('http://127.0.0.1:8080'), 'http://127.0.0.1:8080')
+  check('only the scheme changes: host, port and path survive',
+    browserOriginOf('https://gw.example:8443/eac'), 'http://gw.example:8443/eac')
+  // The trust anchor itself: a shipped root that is missing, a leaf, or rotated
+  // must be a hard failure rather than a silent fall back to the public store.
+  const pem = loadEacRootCa()
+  const cert = new (await import('node:crypto')).X509Certificate(pem)
+  check('the embedded anchor is a root CA, not a leaf', cert.ca, true)
+  check('the embedded anchor is the pinned certificate',
+    cert.fingerprint256.toUpperCase(), '9B:68:F3:19:32:19:0F:93:29:27:6E:86:9D:52:9F:BB:18:08:AA:E4:E5:A7:A0:A7:FB:83:15:81:94:88:6D:28')
+}
+
 resetAnalytics()
 await new Promise(resolve => relay.server.close(resolve))
 console.log(failures === 0 ? '\neac-auth-test: all checks passed' : `\neac-auth-test: ${failures} check(s) FAILED`)
