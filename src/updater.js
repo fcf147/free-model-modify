@@ -30,9 +30,9 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { restrictPermissions } from './open-external.js'
 
-const REPO = 'Ebony-Vinyl/dsh-our-free-model'
+const REPO = 'fcf147/dsh-our-free-model'
 /** This package's own name, as a package manager records it in the profile. */
-const PACKAGE_NAME = 'dsh-our-free-model'
+const PACKAGE_NAME = 'dsh-our-free-model-modify'
 
 /**
  * A GitHub raw proxy. On networks where `raw.githubusercontent.com` and
@@ -964,7 +964,15 @@ export class PluginUpdater {
    *   throwaway keypair here, installs pin the release key
    * @param {string} [deps.runningVersion] - version captured by the running module
    */
-  constructor({ pkgDir, dataDir, settings, log = () => {}, fetchImpl = fetch, defaultSources = DEFAULT_MANIFEST_SOURCES, manifestPublicKey = PINNED_MANIFEST_PUBLIC_KEY, runningVersion, processEpoch: epoch = processEpoch }) {
+  constructor({ pkgDir, dataDir, settings, log = () => {}, fetchImpl = fetch, defaultSources = DEFAULT_MANIFEST_SOURCES, manifestPublicKey = PINNED_MANIFEST_PUBLIC_KEY, runningVersion, processEpoch: epoch = processEpoch, selfUpdate = true }) {
+    /**
+     * This modified build does not self-update: the upstream manifest lists
+     * upstream files, so installing one would overwrite every local change —
+     * exactly the "original version replaces the fork" accident this build's
+     * rename exists to prevent. The updater stays constructed (status/recovery
+     * still work) but refuses to fetch or install anything.
+     */
+    this.selfUpdate = selfUpdate !== false
     this.deps = { pkgDir, dataDir, settings, log, fetchImpl, defaultSources, manifestPublicKey, runningVersion, processEpoch: epoch }
     this.latest = undefined
     this.latestContentDrift = false
@@ -1094,6 +1102,7 @@ export class PluginUpdater {
    * @returns {Promise<{available: boolean, current: string, latest: string}>}
    */
   async check() {
+    if (!this.selfUpdate) throw new Error('self-update is disabled in dsh-our-free-model-modify')
     try {
       this.reconcileRecovery()
       const { manifest, source } = await downloadManifest(this.sources(), { fetchImpl: this.deps.fetchImpl, verifyKey: this.deps.manifestPublicKey })
@@ -1129,6 +1138,7 @@ export class PluginUpdater {
    * @returns {Promise<{version: string, files: number, bytes: number, previous: string}>}
    */
   async apply({ version, onProgress = () => {}, activate } = {}) {
+    if (!this.selfUpdate) throw new Error('self-update is disabled in dsh-our-free-model-modify')
     if (this.status().restartRequired) throw new Error('the installed version is ready; restart the host before applying another update')
     if (upgradeLocks.has(this.deps.pkgDir)) throw new Error('an upgrade is already running')
     // A package-manager-owned copy is refused before any transaction state is

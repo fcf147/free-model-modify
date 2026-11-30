@@ -61,8 +61,6 @@ import { createSubscriptions } from './src/subscriptions.js'
 import { createSubscriptionRuntime } from './src/subscription-completion.js'
 import { isSubscriptionEntry } from './src/subscription-adapter.js'
 import { createMagpieEngine, findAgentCli } from './src/magpie-engine.js'
-import { createExtensionRuntime } from './src/extensions.js'
-import { builtinDescriptors } from './src/plugins.js'
 import { createMagpieModels, combineSubscriptionRuntimes } from './src/magpie-models.js'
 import { DISCLAIMER, DISCLAIMER_VERSION, disclaimerAcknowledged } from './src/disclaimer.js'
 
@@ -420,6 +418,9 @@ export function apply(ctx, config) {
     settings: () => settings.get(),
     log: message => logger.info?.(message),
     runningVersion: packageVersion,
+    // This is the modified fork: never pull the upstream release manifest.
+    // Applying one would restore upstream files over every local change.
+    selfUpdate: false,
   })
   /** Update versions we have already pushed a notification for. */
   let updateNotifiedFor = typeof settings.get().updateNotifiedFor === 'string' ? settings.get().updateNotifiedFor : ''
@@ -452,13 +453,9 @@ export function apply(ctx, config) {
   }
 
   const magpieEngine = createMagpieEngine({ dataDir, logger })
-  // The extension runtime is created a few lines below; the lazy reference
-  // gives the magpie lane the enhancement-hook seam without reordering boot.
-  let extensionHookRuntime = null
   const magpieModels = createMagpieModels({
     engine: magpieEngine, stats, logger,
     onChanged: () => modelRuntime.syncAggregateCatalog(),
-    extensionRuntime: () => extensionHookRuntime,
   })
   let subscriptions
   let subscriptionRuntime
@@ -471,28 +468,10 @@ export function apply(ctx, config) {
     logger.warn?.('our-free-model: private subscription storage is unavailable')
   }
   subscriptionRuntime = combineSubscriptionRuntimes(magpieModels, subscriptionRuntime)
-  // The OFM extension platform: the marketplace's client side. Created before
-  // the model runtime so the extension lane exists for the first merge; the
-  // async mount (worker starts, registry warm-up) lands through the callback.
-  const extensions = createExtensionRuntime({
-    dataDir,
-    logger,
-    hostVersion: packageVersion,
-    onCatalogChanged: () => {
-      if (disposed) return
-      try { modelRuntime.syncExtensionCatalog() } catch { /* the runtime may not exist yet during boot */ }
-    },
-  })
-  // Built-ins register through the same kernel as installed plugins. The DSH
-  // client renders channel/enhancement contributions; page contributions are
-  // a desktop-console surface.
-  for (const descriptor of builtinDescriptors()) extensions.registerBuiltin(descriptor)
-  extensionHookRuntime = extensions
   const modelRuntime = createModelRuntime({
     ...stores,
     logger,
     subscriptionRuntime,
-    extensionRuntime: extensions,
     attributionUserAgent: 'deepseek-harness',
     resolveImage: imageResolver(ctx, logger),
     sealedCredential: sealedCredentialOf,
@@ -1177,7 +1156,6 @@ export function apply(ctx, config) {
   const api = createApiRoutes({
     settings, stats, availability, catalog: () => modelRuntime.catalog, state,
     refreshCatalog, refreshAvailability, syncForward, syncRelay, syncEgress, clearLaneBreaker, laneGate,
-    extensions,
     bunAvailable,
     onVisibilityChanged: emitTopology,
     pool: fetchPoolSnapshot,
@@ -1538,7 +1516,6 @@ export function apply(ctx, config) {
 
   // ── boot + background loop ──────────────────────────────────────────────────
   ctx.effect(() => () => {
-    extensions.dispose()
     magpieModels.close()
     const closing = magpieEngine.close()
     modelRuntime.dispose()
@@ -1560,30 +1537,6 @@ export function apply(ctx, config) {
       }
     }
   }, 'our-free-model: model workspace')
-
-  ctx.effect(() => {
-    // The extension mount: start every installed, enabled extension (its
-    // catalog lands through onCatalogChanged → syncExtensionCatalog), then
-    // warm the marketplace cache in the background — a cold registry only
-    // means an empty Discover tab, never a blocked lane.
-    void extensions.init().catch(error => {
-      logger.warn?.(`our-free-model: extension mount failed (${error?.message ?? error})`)
-    })
-    void extensions.refreshRegistry().catch(() => {})
-    // The marketplace index refreshes on its own cadence too: an update that
-    // lands upstream should reach the Installed tab without the user opening
-    // the market first. The TTL cache keeps ticks cheap; failures are silent —
-    // the next tick retries and the last good view keeps serving.
-    const registryTimer = setInterval(() => {
-      void extensions.refreshRegistry().catch(() => {})
-      // The automatic updater rides the same tick: it only installs what the
-      // soak has already cleared, so no extra network touch beyond the
-      // refresh's own fetches, and a failure is next tick's retry.
-      if (settings.get().autoUpdateExtensions === true) void extensions.autoUpdate().catch(() => {})
-    }, 6 * 60 * 60 * 1000)
-    registryTimer.unref?.()
-    return () => clearInterval(registryTimer)
-  }, 'our-free-model: extensions')
 
   ctx.effect(() => () => {
     void forward?.close().catch(() => {})

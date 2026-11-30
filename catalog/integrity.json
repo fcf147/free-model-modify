@@ -3,6 +3,11 @@
   "algorithm": "sha256",
   "files": [
     {
+      "path": "LICENSE",
+      "size": 14219,
+      "sha256": "e2b9138f1495330ad08c8b9e804144d0e8da4e2d11425944abd0e0847792969b"
+    },
+    {
       "path": "adapter/dsh-llm.d.ts",
       "size": 431,
       "sha256": "db211ac5cddea3851b775e79db8b9fb676551b9f3ef43583e96232b02faef999"
@@ -14,13 +19,13 @@
     },
     {
       "path": "client.js",
-      "size": 687907,
-      "sha256": "de7f5ccca6e1a9f118233477c8c4a0b060d73e88f5b00d5edac11a616f19b65e"
+      "size": 677361,
+      "sha256": "6381f84524776718dfae209bbd1ad2f257d02403550d476bd5f369351bc19bc4"
     },
     {
       "path": "cordis.patch.yml",
-      "size": 306,
-      "sha256": "660a0d2d7907b971d6f145a322be614cff01593e2b7fbd879f6635ee72c85abb"
+      "size": 369,
+      "sha256": "681c264d9ac9d12e4e031d9b69443186d6bd437149d275fd33df756270cfc7e3"
     },
     {
       "path": "icon.svg",
@@ -29,13 +34,8 @@
     },
     {
       "path": "index.js",
-      "size": 149636,
-      "sha256": "efd3afdb062f8f1efcce9d9dad703545100c3c36254090a083111e1f91bb695f"
-    },
-    {
-      "path": "LICENSE",
-      "size": 14219,
-      "sha256": "e2b9138f1495330ad08c8b9e804144d0e8da4e2d11425944abd0e0847792969b"
+      "size": 147615,
+      "sha256": "18365515dcffb9053a6051b86d2c1ecedc5126c440eb3019bc233ef7b2e3bd66"
     },
     {
       "path": "locale/en.json",
@@ -49,18 +49,18 @@
     },
     {
       "path": "package.json",
-      "size": 5162,
-      "sha256": "4f4bdbb92dcf34a1ed2d0c6bd3a9d7016c548b3089ebbcca48422a9a7ca592ca"
+      "size": 5252,
+      "sha256": "165466d742b47f06c3b8121ae9ec75e608e0b1af9ed730e287938be20dd2aa9e"
     },
     {
       "path": "src/adapter.js",
-      "size": 55471,
-      "sha256": "6dc87f3d98bee8a6a9e8115d06e6c3eb1236c0efc607bc85d3f58f5c258a5f01"
+      "size": 56095,
+      "sha256": "7ff37707077f4a32ebb5f829d02e0ef2ab8d15ade7a63d6fb5c0a72acc88e1c3"
     },
     {
       "path": "src/aggregate.js",
-      "size": 35282,
-      "sha256": "d256979f3ff191236609e18d49a21b42888f0357cc33e12f18dcd4af8e6dcd03"
+      "size": 35289,
+      "sha256": "516e2f144437706679064452fc42c612d11be060b3d732976d0f45aa3a3a6b4a"
     },
     {
       "path": "src/anthropic.js",
@@ -89,18 +89,18 @@
     },
     {
       "path": "src/combos.js",
-      "size": 11859,
-      "sha256": "5b4439b033c60115767c94975323e6896382de4e87328b58a93199893388e368"
+      "size": 16522,
+      "sha256": "d04411f98cf5ec101e9b328ad1f63e85fb5bf0044ee25da4232799dcc4e7b9c8"
     },
     {
       "path": "src/core.js",
-      "size": 37277,
-      "sha256": "91e86ef82009abd09a64ee84c531be22f4caa845eaf7ebab44d2219621c2c665"
+      "size": 39442,
+      "sha256": "9db4c3ed4542e8695d1a46ae836636ba15022b53493634836848f95d1babe5d3"
     },
     {
       "path": "src/disclaimer.js",
-      "size": 4069,
-      "sha256": "d15a828e4e0d29fbf82e3d309148bc7eee5e335abdf348727cd85be353d9f925"
+      "size": 3806,
+      "sha256": "bb6b9b79339e399fa11f270b149e7798d90206c327138af39b1b3621be7b46ab"
     },
     {
       "path": "src/eac-login.js",
@@ -114,8 +114,8 @@
     },
     {
       "path": "src/eac.js",
-      "size": 19842,
-      "sha256": "da60cf3152345b67900173e8d720f748e605c79a705733ccfd3b6e1567bc2bbd"
+      "size": 19849,
+      "sha256": "3ce4084c208d64e9137af587e728a09005a18454898941e70a614c0467df0434"
     },
     {
       "path": "src/effort.js",
@@ -194,8 +194,8 @@
     },
     {
       "path": "src/feed.js",
-      "size": 27619,
-      "sha256": "b5a9363c8497f883b48660e1bbddd2647cbd6e8135fc0c84f603db3aece9a515"
+      "size": 27614,
+      "sha256": "c07ff668152d6ba03f3a204c30df9ca3e48d9cfd3e9754d13b636610bf05a9c4"
     },
     {
       "path": "src/forward.js",
@@ -214,8 +214,8 @@
     },
     {
       "path": "src/kilo.js",
-      "size": 9845,
-      "sha256": "528f9772941d5dc3cb2e1e1976ebd18d6fc61b223b4bea54e9d190b5c34e508a"
+      "size": 9859,
+      "sha256": "04210cea4e557142ca64897d99bdbcc50c4d32934a30be45eaf7d1f3d84d39a5"
     },
     {
       "path": "src/local-optimize.js",
@@ -239,8 +239,8 @@
     },
     {
       "path": "src/magpie-policy.js",
-      "size": 12029,
-      "sha256": "473e18eaa8364feead26bc295932542f8602e95934630bedac29c60aa124de0a"
+      "size": 12184,
+      "sha256": "2fc5c67a4bb347493124d28bc93a7897a916e098ed0489bdc797121b75def16b"
     },
     {
       "path": "src/messages.js",
@@ -264,8 +264,8 @@
     },
     {
       "path": "src/picks.js",
-      "size": 8054,
-      "sha256": "aa4e7b85c81ddcf10a4f26016386a0c03d2c0e64e2929f71a56c9b2df9ed91e7"
+      "size": 8061,
+      "sha256": "8f7c25214dd2a794669f2286862b4c978f042b87953ae2b663cc4f1f1bac3879"
     },
     {
       "path": "src/plugins.js",
@@ -309,8 +309,8 @@
     },
     {
       "path": "src/store.js",
-      "size": 28900,
-      "sha256": "f5a12285ffbde7a849b5413a9ce0a9306f4ee87d9a9deef23ec7d7159614d2ef"
+      "size": 29166,
+      "sha256": "169781e6354fbe8a9092cd0c1628f2ceb6f556eb0068103b2d041f2f2c9dec93"
     },
     {
       "path": "src/stream.js",
@@ -344,8 +344,8 @@
     },
     {
       "path": "src/updater.js",
-      "size": 62540,
-      "sha256": "f2223136d8292f73a56c80bb00e662fdf613028ccf516e594416c8d6e28fe28b"
+      "size": 63192,
+      "sha256": "1652e8ffcf1f43b7ac74546dec5fa40fdb5942022beaa74df16ce069c9b84f69"
     },
     {
       "path": "src/upstream.js",
@@ -379,18 +379,13 @@
     },
     {
       "path": "vendor/channel-pack/pack.js",
-      "size": 2862328,
-      "sha256": "88a248f1b22f51438ddefce2ca41078a1b2c9fb74db74307ab02139becd238ef"
+      "size": 2778653,
+      "sha256": "b0b0f6d75e0bcb6a62314773638cdd4b987fdc3e14c401a4432f610a1f0f0eba"
     },
     {
       "path": "vendor/channel-pack/qoder-auth-wasm.wasm",
       "size": 298606,
       "sha256": "6419471effa631519def7797d76d7ede38b9fcfa9a83c2148c8ef5d43355b43d"
-    },
-    {
-      "path": "vendor/magpie/engine.json",
-      "size": 20254,
-      "sha256": "13b925d5c72090cc3b9a4f8f5fe037ab631c08c1d8e57ea6153c4bb0442f736e"
     },
     {
       "path": "vendor/magpie/LICENSE",
@@ -401,6 +396,11 @@
       "path": "vendor/magpie/NOTICE.md",
       "size": 847991,
       "sha256": "975b70c8d2fc53ed5928446f4b98a81cb369203894017201975b06ed554b0eca"
+    },
+    {
+      "path": "vendor/magpie/engine.json",
+      "size": 20254,
+      "sha256": "13b925d5c72090cc3b9a4f8f5fe037ab631c08c1d8e57ea6153c4bb0442f736e"
     }
   ]
 }

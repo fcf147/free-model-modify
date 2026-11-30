@@ -19,7 +19,7 @@
  * the page survives a scheme switch.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-our-free-model',
+  id: 'dsh-our-free-model-modify',
   factory: require => {
     const module = { exports: {} }
     const exports = module.exports
@@ -481,7 +481,6 @@ window.__ModuleLoader__.load({
         'picks.design.tag4': '真实文件导出',
         'free.title': '免费模型',
         'free.sub': '匿名免费与 Kilo 模型统一展示：水位表示可选比例，实测状态单独显示。',
-        'nav.tab.extensions': 'OFM 渠道扩展',
         'ext.search': '搜索扩展',
         'ext.all': '全部',
         'ext.title': 'OFM 渠道扩展',
@@ -1444,7 +1443,6 @@ window.__ModuleLoader__.load({
         'picks.design.tag4': 'Real file export',
         'free.title': 'Free models',
         'free.sub': 'Anonymous free and Kilo models share this pool. Water shows the selectable share; measured availability is shown separately.',
-        'nav.tab.extensions': 'OFM channel extensions',
         'ext.search': 'Search extensions',
         'ext.all': 'All',
         'ext.title': 'OFM channel extensions',
@@ -8333,7 +8331,6 @@ window.__ModuleLoader__.load({
         ['channels', t('nav.tab.channels'), CHANNEL_PROVIDERS.length],
         ['aggregate', t('nav.tab.aggregate'), data.catalog.filter(m => m.channel === 'aggregate').length],
         ['workspace', t('nav.tab.workspace'), data.catalog.filter(m => m.channel === 'subscription').length],
-        ['extensions', t('nav.tab.extensions'), (data.extensions?.installed ?? []).length],
         ['saver', t('nav.tab.saver'), null],
         ['routing', t('nav.tab.routing'), data.catalog.filter(m => m.channel === 'combo').length],
         ['ledger', t('nav.tab.ledger'), null],
@@ -8371,9 +8368,8 @@ window.__ModuleLoader__.load({
           h(StarButton, { t })))
 
       const page = tab === 'workspace'
-        ? h(WorkspacePage, { t, summary, section: workspaceSection, onSelect: setWorkspaceSection })        : tab === 'extensions'
-          ? h(ExtensionsPage, { t, onChanged: summary.reload })
-          : tab === 'channels'
+        ? h(WorkspacePage, { t, summary, section: workspaceSection, onSelect: setWorkspaceSection })
+        : tab === 'channels'
         ? h(ChannelsPage, { t, ctx, summary })
         : tab === 'aggregate'
           ? h(AggregatePage, { t, summary })
@@ -9329,7 +9325,7 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => {
         const style = document.createElement('style')
-        style.setAttribute('data-plugin', 'dsh-our-free-model')
+        style.setAttribute('data-plugin', 'dsh-our-free-model-modify')
         style.textContent = CSS
         document.head.appendChild(style)
         return () => style.remove()

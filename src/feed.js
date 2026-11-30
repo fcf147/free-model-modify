@@ -28,7 +28,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const REPO = 'Ebony-Vinyl/dsh-our-free-model'
+const REPO = 'fcf147/dsh-our-free-model'
 
 /**
  * Feed locations, in preference order.

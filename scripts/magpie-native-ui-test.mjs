@@ -29,7 +29,7 @@ const scratch = fs.mkdtempSync(path.join(output, 'run-'))
 const isolatedHome = path.join(scratch, 'home')
 const dshHome = path.join(scratch, 'dsh-home')
 const profile = path.join(dshHome, 'profiles', 'desktop')
-const packageRoot = path.join(profile, 'node_modules', 'dsh-our-free-model')
+const packageRoot = path.join(profile, 'node_modules', 'dsh-our-free-model-modify')
 const hash = value => crypto.createHash('sha256').update(value).digest('hex')
 const digest = file => fs.existsSync(file) ? hash(fs.readFileSync(file)) : null
 const json = value => JSON.stringify(value, null, 2) + '\n'
@@ -146,8 +146,8 @@ async function packagePlugin() {
   assert.equal(report.package.engineRestoredSha256, engineEntry.sha256, 'Restored engine binary does not match its manifest')
   write(path.join(profile, 'package.json'), json({
     name: 'ofm-magpie-native-acceptance', private: true,
-    dependencies: { 'dsh-our-free-model': `file:${archive.replaceAll('\\', '/')}` },
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-our-free-model'] } },
+    dependencies: { 'dsh-our-free-model-modify': `file:${archive.replaceAll('\\', '/')}` },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-our-free-model-modify'] } },
   }))
   write(path.join(profile, 'cordis.yml'), '[]\n')
   write(path.join(profile, 'cordis.patch.yml'), [

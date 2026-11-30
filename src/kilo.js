@@ -66,7 +66,7 @@ export async function fetchKiloListing({ signal, timeoutMs = LISTING_TIMEOUT_MS 
   try {
     const headers = {
       accept: 'application/json',
-      'user-agent': 'dsh-our-free-model',
+      'user-agent': 'dsh-our-free-model-modify',
       ...KILO_ATTRIBUTION,
       ...(listingETag !== null ? { 'if-none-match': listingETag } : {}),
     }
@@ -113,7 +113,7 @@ export async function postKiloStreamed({ body, signal, onData, timeoutMs = TURN_
   try {
     response = await kiloFetch(`${KILO_BASE}/chat/completions`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'user-agent': 'dsh-our-free-model', ...KILO_ATTRIBUTION },
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream', 'user-agent': 'dsh-our-free-model-modify', ...KILO_ATTRIBUTION },
       body: bodyText,
       redirect: 'error',
       signal,

@@ -38,8 +38,11 @@ const check = (name, fn) => {
   catch (error) { failures += 1; console.error(`FAIL  ${name} — ${error.message}`) }
 }
 
-const BARE = 'dsh-our-free-model'
-const SCOPED = '@ebony-vinyl/dsh-our-free-model'
+const BARE = 'dsh-our-free-model-modify'
+// The scoped artifact is `<owner-scope>/<bare name>`. The scope is read from the
+// publishing repository rather than hardcoded: this fork does not publish under
+// the upstream scope, and the derivation under test is scope-agnostic.
+const SCOPED = scopedNameOf({ name: BARE })
 
 check('the repository tree is the bare package the upgrader ships', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))

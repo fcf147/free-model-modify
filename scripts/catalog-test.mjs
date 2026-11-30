@@ -71,7 +71,10 @@ check('id is namespaced per the schema', idRe.test(manifest.id), true)
 check('name is the npm package name', manifest.name, pkg.name)
 check('version tracks package.json', manifest.version, pkg.version)
 for (const file of ['README.md', 'README_EN.md']) {
-  const pins = [...read(file).matchAll(/"dsh-our-free-model": "file:\.\/vendor\/dsh-our-free-model-([^"]+)\.tgz"/g)].map(match => match[1])
+  // Escaped package name: the tarball is `<name>-<version>.tgz`, so a literal
+  // unescaped prefix would capture "modify-2.9.0" for a name ending in -modify.
+  const escaped = pkg.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pins = [...read(file).matchAll(new RegExp(`"${escaped}": "file:\\.\\/vendor\\/${escaped}-([^"]+)\\.tgz"`, 'g'))].map(match => match[1])
   check(`${file} installs the trusted local tarball at the shipping version`, pins, [pkg.version])
 }
 check('license tracks package.json', manifest.license, pkg.license)
@@ -96,7 +99,18 @@ if (manifest.artifact !== undefined) {
 }
 
 const source = manifest.source ?? {}
-check('source repository is the plugin repository', source.repository, `https://github.com/Ebony-Vinyl/${pkg.name}`)
+// The owner is the repository this tree actually publishes from, not a
+// literal: this is the modified fork, so a hardcoded upstream owner would
+// assert the wrong repository (and pass only while the fork still pointed at
+// upstream). Derived from `origin`, the same way the revision is.
+const originSlug = (() => {
+  try {
+    const url = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: repo, encoding: 'utf8' }).trim()
+    const match = /github\.com[:/]+([^/]+)\/([^/]+?)(?:\.git)?$/.exec(url)
+    return match === null ? null : { owner: match[1], repo: match[2] }
+  } catch { return null }
+})()
+check('source repository is the plugin repository', source.repository, originSlug === null ? `https://github.com/${pkg.name}` : `https://github.com/${originSlug.owner}/${pkg.name}`)
 check('source revision is a full commit sha', /^[0-9a-f]{40}$/.test(source.revision ?? ''), true)
 // The revision names the most recent commit that touched the release content —
 // package.json plus everything in the `files` list, exactly the set the

@@ -257,7 +257,7 @@ function headersFor(credential, method, fullUrl, body) {
   const headers = {
     'content-type': 'application/json',
     'accept': method === 'POST' ? 'text/event-stream' : 'application/json',
-    'user-agent': 'dsh-our-free-model',
+    'user-agent': 'dsh-our-free-model-modify',
   }
   if (credential.mode === 'worker') {
     const path = new URL(fullUrl).pathname

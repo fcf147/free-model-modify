@@ -50,7 +50,7 @@ await checkAsync('package-manager hard links are treated as managed installation
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-hardlink-'))
   try {
     const store = path.join(directory, 'store.js')
-    const packageDir = path.join(directory, 'node_modules', 'dsh-our-free-model')
+    const packageDir = path.join(directory, 'node_modules', 'dsh-our-free-model-modify')
     fs.mkdirSync(packageDir, { recursive: true })
     fs.writeFileSync(store, 'shared package bytes')
     for (const rel of ['package.json', 'index.js', 'client.js']) fs.linkSync(store, path.join(packageDir, rel))
@@ -152,7 +152,10 @@ const corruptManifest = manifestFor(newFiles)
 // The mutable ref can move or serve stale bytes; only a resolved SHA is stable.
 const SNAPSHOT = 'a'.repeat(40)
 const NEXT_SNAPSHOT = 'b'.repeat(40)
-const REPOSITORY = 'Ebony-Vinyl/dsh-our-free-model'
+// Derived from the module's own manifest sources: this build publishes from a
+// fork, and a literal upstream slug here would describe a repository the
+// updater no longer reads from.
+const REPOSITORY = /githubusercontent\.com\/([^/]+\/[^/]+)\/main\/feed\/manifest\.json/.exec(DEFAULT_MANIFEST_SOURCES[0])[1]
 const rawSource = `https://raw.githubusercontent.com/${REPOSITORY}/main/feed/manifest.json`
 const cdnSource = `https://cdn.jsdelivr.net/gh/${REPOSITORY}@main/feed/manifest.json`
 const gcoreSource = `https://gcore.jsdelivr.net/gh/${REPOSITORY}@main/feed/manifest.json`
@@ -1027,7 +1030,7 @@ await checkAsync('legacy rollback receipts containing Rust caches restore only p
 // Both signals are read beside the profile root, two levels above the package.
 function makeProfilePackage(version = OLD) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-profile-'))
-  const pkg = path.join(profile, 'node_modules', 'dsh-our-free-model')
+  const pkg = path.join(profile, 'node_modules', 'dsh-our-free-model-modify')
   fs.mkdirSync(pkg, { recursive: true })
   for (const [rel, body] of Object.entries(version === OLD ? oldFiles : newFiles)) {
     const target = path.join(pkg, rel)
@@ -1044,9 +1047,9 @@ const PNPM_LOCKFILE = [
   '',
   '  .:',
   '    dependencies:',
-  '      dsh-our-free-model:',
-  '        specifier: file:../dsh-our-free-model-2.3.0.tgz',
-  '        version: file:../dsh-our-free-model-2.3.0.tgz',
+  '      dsh-our-free-model-modify:',
+  '        specifier: file:../dsh-our-free-model-modify-2.3.0.tgz',
+  '        version: file:../dsh-our-free-model-modify-2.3.0.tgz',
   '',
 ].join('\n')
 check('signal 1: a pnpm-lock.yaml specifier for the package marks it as pnpm-owned', () => {
@@ -1062,23 +1065,23 @@ check('signal 2: a hoistedLocations entry in .modules.yaml marks it as pnpm-owne
     fs.writeFileSync(path.join(profile, 'node_modules', '.modules.yaml'), JSON.stringify({
       layoutVersion: 5,
       nodeLinker: 'hoisted',
-      hoistedLocations: { 'dsh-our-free-model@file:../dsh-our-free-model-2.3.0.tgz': ['node_modules/dsh-our-free-model'] },
+      hoistedLocations: { 'dsh-our-free-model-modify@file:../dsh-our-free-model-modify-2.3.0.tgz': ['node_modules/dsh-our-free-model-modify'] },
     }, undefined, 2))
     assert.equal(isPackageManagerOwned(pkg), true)
   } finally { fs.rmSync(profile, { recursive: true, force: true }) }
 })
 check('scoped layout: the profile root is found above the @scope directory', () => {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-scoped-profile-'))
-  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model')
+  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model-modify')
   fs.mkdirSync(pkg, { recursive: true })
   try {
     assert.equal(profileDirOf(pkg), profile)
-    assert.equal(profileDirOf(path.join(profile, 'node_modules', 'dsh-our-free-model')), profile)
+    assert.equal(profileDirOf(path.join(profile, 'node_modules', 'dsh-our-free-model-modify')), profile)
   } finally { fs.rmSync(profile, { recursive: true, force: true }) }
 })
 check('scoped layout: a quoted lockfile key marks the scoped package as pnpm-owned', () => {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-scoped-lock-'))
-  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model')
+  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model-modify')
   fs.mkdirSync(pkg, { recursive: true })
   try {
     fs.writeFileSync(path.join(profile, 'pnpm-lock.yaml'), [
@@ -1099,7 +1102,7 @@ check('scoped layout: a quoted lockfile key marks the scoped package as pnpm-own
 })
 check('scoped layout: .modules.yaml hoistedLocations is read beside the profile root', () => {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ofm-scoped-modules-'))
-  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model')
+  const pkg = path.join(profile, 'node_modules', '@ebony-vinyl', 'dsh-our-free-model-modify')
   fs.mkdirSync(pkg, { recursive: true })
   try {
     fs.writeFileSync(path.join(profile, 'node_modules', '.modules.yaml'), JSON.stringify({

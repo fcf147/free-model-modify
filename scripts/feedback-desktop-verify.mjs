@@ -81,10 +81,10 @@ try {
   fs.mkdirSync(path.join(profile, 'node_modules'), { recursive: true })
   fs.writeFileSync(path.join(profile, 'package.json'), JSON.stringify({
     name: 'dsh-profile-feedback-verify', private: true,
-    dependencies: { 'dsh-our-free-model': 'link:D:/ofm-dev' },
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-our-free-model'] } },
+    dependencies: { 'dsh-our-free-model-modify': 'link:D:/ofm-dev' },
+    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app', 'dsh-our-free-model-modify'] } },
   }, null, 2))
-  fs.symlinkSync('D:/ofm-dev', path.join(profile, 'node_modules', 'dsh-our-free-model'), 'junction')
+  fs.symlinkSync('D:/ofm-dev', path.join(profile, 'node_modules', 'dsh-our-free-model-modify'), 'junction')
   // 插件自己的设置文件：把反馈地址指到桩上，这样不碰公网也不写真实收集端。
   // 数据目录是 `$DSH_HOME/our-free-model`（宿主自己解析出来的位置，见 /meta 的 dataDir）。
   const dataDir = path.join(dshHome, 'our-free-model')
