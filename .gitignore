@@ -49,3 +49,9 @@ _audit/
 # src/o2a/assets/ are what ships, and docs/opencode-assets.md records their
 # provenance and per-file digests.
 .build-cache/
+
+# The magpie engine binary is a build product of the signed 4 MB parts in
+# src/engine-parts/. Keeping it out of the tree is what lets the repository be
+# mirrored to hosts with a per-file ceiling (Gitee: 100 MB); the plugin
+# re-materialises it from those parts on first use (see src/engine-payload.js).
+vendor/magpie/bin/*.exe
